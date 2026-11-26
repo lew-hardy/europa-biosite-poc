@@ -1,6 +1,6 @@
-# Multi-storefront product discovery — interview proof of concept
+# Multi-storefront product discovery and checkout — interview proof of concept
 
-A small Next.js App Router / React / TypeScript demonstration using entirely synthetic research product data. Requires Node.js 22. No environment variables or external services.
+A small Next.js App Router / React / TypeScript demo using entirely synthetic research products. Requires Node.js 22. No environment variables or external services by default.
 
 ## Run locally
 
@@ -9,47 +9,58 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. Run `npm test`, `npm run build` and `npm start` to check the production build. Deploy on Vercel using the Next.js preset and default settings.
+Open http://localhost:3000. Use `npm test`, `npm run typecheck`, and `npm run build` to check changes. Deploy to Vercel using default Next.js settings.
 
 ## Demonstration
 
-- Open `/alpha` or `/beta` to see two storefront homepages with **different JSON-driven editorial content**.
-- Filter products to `Antibodies` to show a category-specific introduction supplied by the CMS mock.
-- Search `BIO-1000-1`, `Rabbit`, or `antibody` (the same results come from the shared data layer as the mock API).
-- Open `/api/cms/pages?site=alpha` and `/api/cms/categories?site=alpha&category=Antibodies` to see Payload-like JSON with `docs` and collection metadata. These are **illustrative mock routes**, not a full reproduction of Payload's REST query syntax.
-- Open `/api/search?site=alpha&q=antibody&page=1` to see simulated Elasticsearch-style JSON (`hits` and `aggregations`). The data layer uses those search IDs to load the actual products from the mock catalogue. Open `/api/products?site=alpha&q=antibody&page=1` to inspect the mock JSON product API. Open `/api/products/anti-cd3-antibody?site=alpha` for a single product. Omit or invalidate `site` to see HTTP 400; a product not sold on that site returns HTTP 404.
-- Filter by category and technical attribute; counts represent logical products, not SKUs.
-- Open a product to see its variants and catalogue numbers.
-- Open the distinct `/alpha` and `/beta` URLs in separate tabs to see different editorial copy, prices and catalogue visibility. Anti-CD8 is not sold by Beta; direct access returns 404. There is no customer-facing theme switcher.
-- Pagination and filters use URL parameters; search runs on the server. Product pages have descriptive URLs and metadata. The demo deliberately uses noindex because its data is fictional.
+1. Visit `/alpha` or `/beta` to see independently branded homepages using mock Payload CMS editorial JSON.
+2. Search products, browse category descriptions, and open a product with variant SKUs and site-specific pricing.
+3. Select an in-stock variant and click **Add to basket**. Visit `/alpha/cart` or `/beta/cart`.
+4. Increase/decrease quantities, see stock validation and recalculated illustrative prices, VAT and delivery, then click **Simulate checkout**. The demo returns a made-up order ID **without** saving an order, collecting customer details or taking payment.
+5. Open JSON endpoints to explain the independent services:
+   - Central product catalogue: `/api/products?site=alpha&q=antibody`
+   - Elasticsearch-style search: `/api/search?site=alpha&q=antibody`
+   - Payload-style CMS: `/api/cms/pages?site=alpha` and `/api/cms/categories?site=alpha&category=Antibodies`
+   - Commerce config: `/api/commerce/config?site=alpha`
+   - Commerce cart preview: `POST /api/commerce/carts/preview`
+   - Commerce checkout simulation: `POST /api/commerce/orders`
 
-## Decisions and assumptions
+To call either commerce POST endpoint, send `Content-Type: application/json` and this body (use an in-stock SKU):
 
-- One shared application, with a validated storefront path as a stand-in for production domain mapping. No authentication or customer-specific pricing. GBP prices exclude VAT; stock is illustrative.
-- A logical product owns multiple variants. Offers belong to a variant and subsidiary. Search only sees eligible variants and returns one result per product. The mock data uses one technical attribute per product; real attributes require category-specific schemas and units.
-- `data/mock-products.json` contains 12 synthetic products with 24 variants. `lib/catalog.ts` acts as the mock central product system and performs in-memory filtering. Two Next.js Route Handlers expose it as HTTP/JSON: `/api/products` and `/api/products/[id]`.
-- Storefront Server Components use the async adapter `lib/product-api.ts` for search and product details. In mock mode the adapter calls `lib/mock-elasticsearch.ts` to obtain matching IDs and facet counts, then hydrates the IDs using the mock product data source. The `/api/search` Route Handler exposes an Elasticsearch-style JSON response without running or connecting to Elasticsearch. No calls to the app's own Route Handlers are made by Server Components. When a separately hosted API that follows this demo contract is available, set `UPSTREAM_PRODUCT_API_URL=https://example.com/api` and the adapter fetches `/products` and `/products/[id]` from that origin instead. A real Europa Biosite API might have a different contract and would need a mapping adapter. The API returns per-site filtered offers, not all raw supplier records.
-- The mock API and simulated search are deliberately small and not scalability benchmarks. Search is still performed using in-memory filtering from the existing catalogue; there is no real Elasticsearch index, indexing pipeline, HTTP Elasticsearch query or measured ranking performance. It does not simulate Medusa, authentication, customer pricing, or the intended product data schema.
-- `data/mock-payload/pages.json` and `data/mock-payload/category-pages.json` hold **only editorial content**. `lib/mock-payload.ts` and `/api/cms/*` simulate Payload-style collections. `lib/content-api.ts` is a separate adapter for pages that need this content. A real Payload service would need an API mapping adapter, authentication, rich-text handling, and a content model fitted to Europa Biosite's requirements. No Payload process or admin UI is installed. The logical product versus variant and per-storefront offer separation is illustrative only.
-- In production, ingest PIM changes through durable, idempotent jobs; validate product/variant identity, use bulk indexing and retry/dead-letter handling. Search could use one document per logical product with nested variants and subsidiary eligibility, or per-subsidiary projections if isolation and query performance justify it. Benchmark index size, facet accuracy and update cost. Exact catalogue number lookup should use keyword fields, with text search for names and attributes. Use bounded pagination or cursor/search_after for deep results.
-- Commerce remains authoritative for prices and stock; index only suitable discovery data. Batch-fetch current offers for displayed results where necessary. Never share subsidiary-specific cache entries across tenants. Personalized prices should not be publicly cached.
-- Production product pages could be generated on demand and revalidated on changes; avoid prebuilding 15 million SKUs. Use canonical URLs, segmented sitemaps, structured data and controlled indexing of filtered URLs. Search results are dynamic. Define stale-data and upstream failure policies before launch.
-- Deliberately omitted: actual PIM, real Elasticsearch, real Payload server/admin, Medusa, checkout, authentication, live inventory, infrastructure and load testing. No claim that the mock implementation scales to 15 million SKUs.
+```json
+{
+  "site": "alpha",
+  "items": [
+    { "product_id": "anti-cd3-antibody", "variant_sku": "BIO-1000-2", "quantity": 2 }
+  ]
+}
+```
 
-## Where things live
+The storefront uses the same commerce endpoints. Selections are stored per-site in browser localStorage; nothing is persisted on the server.
 
-| Concern | Mock JSON / logic | Frontend adapter | Example endpoint |
+## Architecture
+
+| Concern | Mock data and logic | Frontend adapter | JSON endpoint |
 | --- | --- | --- | --- |
-| Central product records | `data/mock-products.json`, `lib/catalog.ts` | `lib/product-api.ts` | `/api/products?site=alpha` |
-| Elasticsearch-style discovery | `lib/mock-elasticsearch.ts` | `lib/product-api.ts` | `/api/search?site=alpha&q=antibody` |
-| Payload-like editorial content | `data/mock-payload/*.json`, `lib/mock-payload.ts` | `lib/content-api.ts` | `/api/cms/pages?site=alpha` |
+| Central product source | `data/mock-products.json`, `lib/catalog.ts` | `lib/product-api.ts` | `/api/products`, `/api/products/[id]` |
+| Elasticsearch-like discovery | `lib/mock-elasticsearch.ts` | `lib/product-api.ts` | `/api/search` |
+| Payload-like CMS content | `data/mock-payload/*.json`, `lib/mock-payload.ts` | `lib/content-api.ts` | `/api/cms/*` |
+| Medusa-inspired commerce | `data/mock-medusa/config.json`, `lib/mock-medusa.ts` | `lib/commerce-client.ts`, `lib/browser-cart.ts` | `/api/commerce/*` |
 
-The frontend never imports mock CMS JSON directly; it calls the content adapter. Likewise, the product pages use the product adapter. All routes expose simulated data, not real integrations. The CMS demo has no database, authentication, publishing workflow or editing UI.
+The existing product pages use the server-side Product Data Access Layer. Server Components use shared source modules rather than fetching their own Route Handlers. The CMS layer supplies *editorial content only*; the product API owns product records; Elasticsearch mock handles discovery; the commerce mock uses site-eligible variant offers for basket calculations. This prevents duplication and keeps replacement boundaries visible.
 
-## API mock deployment note
+The mock Medusa module is **inspired by** Medusa's concepts of carts, line items, regions, shipping, payment and checkout, but **does not reproduce the Medusa V2 Store API wire contract**. The mock is stateless because Vercel instances do not reliably share in-process memory. The browser stores selections; the server recalculates price and checks stock for every preview and simulated checkout. Unknown SKUs, cross-site items, unavailable stock, duplicate SKUs and invalid quantities are rejected. User-submitted prices are ignored. An order response is ephemeral and does not represent a transaction.
 
-No extra service or environment variable is needed on Vercel: the JSON endpoints run in Next.js, and the pages use the same mock source through a server-side adapter. Server Components deliberately **do not fetch their own Route Handlers**. To demonstrate a genuine HTTP dependency, run the API separately and supply its base address with `UPSTREAM_PRODUCT_API_URL` as described above. Do not point this variable at the same Next.js deployment in production.
+## Scope and boundaries
+
+- All data is made up. Twelve logical products contain 24 variants, each with a site-specific offer. Prices are GBP exclusive of VAT, stock values are illustrative. The demo applies a simplistic 20% tax to items and delivery, plus JSON-configured flat shipping / free-shipping threshold. Neither constitutes a production tax or shipping calculation.
+- Site paths `/alpha` and `/beta` stand in for domain mapping. Alpha and Beta have distinct offers and content. Products not offered by a site are not accessible there. Search and catalogue details are API-driven. Search currently filters an in-memory dataset and is not backed by Elasticsearch.
+- The Payload mock is read-only JSON with no editor, workflow, authentication or CMS server. The Medusa mock has no database, real carts or orders, checkout addresses, payment capture, fulfillment, live inventory or authentication.
+- To integrate real services, map each adapter to Europa Biosite's central product API, real Elasticsearch, Payload and Medusa V2 separately. Real Medusa would generally run as its own service, with region, publishable API key, variant IDs and Medusa SDK / Store API contracts handled securely rather than directly exposing server secrets to the browser.
+- For the intended 15-million-product catalogue, plan durable and idempotent PIM integration, robust indexing and performance tests, batching and bounded pagination, tenant-specific pricing/stock availability, suitable caches and failure policies. Do not imply this small demo benchmarks that scale.
+- Product pages currently use `lib/product-api.ts` to hydrate mock search IDs. `UPSTREAM_PRODUCT_API_URL` can direct product access to a separately hosted API matching the demo contract. `UPSTREAM_CMS_API_URL` can direct CMS reads to a matching external CMS mock; real API schemas will require adapters.
+- Product URLs and metadata are illustrative and use `noindex` because the content is fictional. No production SEO or commerce setup has been completed.
 
 ## Tests
 
-`npm test` checks SKU grouping, subsidiary isolation, pricing, filters, pagination, empty results, simulated Elasticsearch hits and facet buckets, plus the Payload-like content fixtures. Browser and production build checks should also be run before submission.
+`npm test` covers product isolation, pricing, search and category facets, Payload fixtures and commerce subtotal/shipping/tax calculations, plus out-of-stock and cross-site validation. Always run TypeScript and the production build too.
