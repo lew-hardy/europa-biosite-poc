@@ -1,5 +1,5 @@
-import { search as searchCatalogue } from './catalog';
-import type { Site } from './catalog';
+import { search as searchCatalogue } from './catalog.ts';
+import type { Site } from './catalog.ts';
 
 // An Elasticsearch-style mock. It searches the synthetic catalogue in memory,
 // so the JSON shape is realistic but indexing, performance and ranking are not.
