@@ -53,7 +53,7 @@ The mock Medusa module is **inspired by** Medusa's concepts of carts, line items
 
 ## Scope and boundaries
 
-- All data is made up. Twelve logical products contain 24 variants, each with a site-specific offer. Prices are GBP exclusive of VAT, stock values are illustrative. The demo applies a simplistic 20% tax to items and delivery, plus JSON-configured flat shipping / free-shipping threshold. Neither constitutes a production tax or shipping calculation.
+- All data is made up. Thirteen logical products contain 30 variants, each with a site-specific offer. Prices are GBP exclusive of VAT, stock values are illustrative. The demo applies a simplistic 20% tax to items and delivery, plus JSON-configured flat shipping / free-shipping threshold. Neither constitutes a production tax or shipping calculation.
 - Site paths `/alpha` and `/beta` stand in for domain mapping. Alpha and Beta have distinct offers and content. Products not offered by a site are not accessible there. Search and catalogue details are API-driven. Search currently filters an in-memory dataset and is not backed by Elasticsearch.
 - The Payload mock is read-only JSON with no editor, workflow, authentication or CMS server. The Medusa mock has no database, real carts or orders, checkout addresses, payment capture, fulfillment, live inventory or authentication.
 - To integrate real services, map each adapter to Europa Biosite's central product API, real Elasticsearch, Payload and Medusa V2 separately. Real Medusa would generally run as its own service, with region, publishable API key, variant IDs and Medusa SDK / Store API contracts handled securely rather than directly exposing server secrets to the browser.
@@ -67,7 +67,7 @@ The mock Medusa module is **inspired by** Medusa's concepts of carts, line items
 
 ## E-commerce-style faceted product discovery
 
-The product listing at `/alpha/products` and `/beta/products` now has a mobile-friendly filter panel and a shopping-style product grid. The controls are **functional on the 12-product synthetic dataset**, using URL parameters and the existing mock search adapter:
+The product listing at `/alpha/products` and `/beta/products` now has a mobile-friendly filter panel and a shopping-style product grid. The controls are **functional on the 13-product synthetic dataset**, using URL parameters and the existing mock search adapter:
 
 - Category, technical attribute and **supplier** facet counts, with eight products per page.
 - Minimum and maximum **starting price** (GBP, excluding VAT), and in-stock-only results.
@@ -84,3 +84,11 @@ Try `/api/search?site=alpha&category=Antibodies&supplier=Northstar%20Bio&stock=i
 ### Wide-screen layout
 
 The shared storefront shell now uses the available browser width with responsive horizontal gutters instead of a fixed 1152px container. On the catalogue the filter sidebar remains at a readable width, while the product grid increases from two columns on small screens to three, four and up to five columns on extra-wide displays. The mock returns eight products per page so wider screens can show multiple rows while preserving pagination in the small sample. This is a presentation change, not a performance benchmark; a real search backend would still deliver bounded result pages.
+
+## Product galleries and variant dimensions
+
+Product cards and detail pages use local, clearly labelled **synthetic SVG illustrations** in `public/mock-products`, not images of real research products. The detail page offers a thumbnail gallery and an interactive selector.
+
+`Product.variants[].options` is optional. Existing products continue to use `size` as their single **Pack size** selection. The added fictional `anti-cd19-demo-antibody` product contains six SKUs across **Conjugation** and **Pack size**; selecting a combination resolves a real record from the mock product data and updates the SKU, storefront price and stock indication. The add-to-basket control passes that specific SKU to the existing server-validated commerce mock. No price is trusted from the browser.
+
+The selector's pure matching helpers live in `lib/product-options.ts`; `tests/product-options.test.mjs` checks combinations, legacy sizes, storefront isolation, asset references and basket validation. The images and product specifications are fictitious.
