@@ -10,12 +10,16 @@ export type CartLine = {
   id: string;
   product_id: string;
   product_title: string;
+  title: string;
+  variant_id: string;
   variant_sku: string;
   variant_title: string;
   quantity: number;
   available_stock: number;
   unit_price: number;
   subtotal: number;
+  tax_total: number;
+  total: number;
 };
 export type MockCart = {
   id: string;
@@ -23,7 +27,13 @@ export type MockCart = {
   currency_code: string;
   region_id: string;
   items: CartLine[];
+  // Familiar Medusa cart total fields, in major currency units.
+  item_subtotal: number;
+  item_tax_total: number;
+  item_total: number;
   subtotal: number;
+  shipping_subtotal: number;
+  shipping_tax_total: number;
   shipping_total: number;
   tax_total: number;
   total: number;
@@ -102,25 +112,38 @@ export function previewMockCart(payload: unknown): MockCart {
       id: item.product_id + ':' + item.variant_sku,
       product_id: product.id,
       product_title: product.name,
+      title: product.name,
+      // An illustrative Medusa-style ID; a real Medusa ID is not the SKU.
+      variant_id: 'variant_demo_' + variant.sku.toLowerCase().replace(/[^a-z0-9]+/g, '_'),
       variant_sku: variant.sku,
       variant_title: variant.size,
       quantity: item.quantity,
       available_stock: offer.stock,
       unit_price: offer.price,
       subtotal: pounds(pence(offer.price) * item.quantity),
+      tax_total: pounds(Math.round(pence(offer.price) * item.quantity * mockConfig.tax_rate_percent / 100)),
+      total: pounds(pence(offer.price) * item.quantity
+        + Math.round(pence(offer.price) * item.quantity * mockConfig.tax_rate_percent / 100)),
     };
   });
   const subtotalMinor = lines.reduce((sum, line) => sum + pence(line.subtotal), 0);
   const shippingMinor = lines.length && subtotalMinor < pence(config.free_shipping_from)
     ? pence(config.shipping_price) : 0;
-  const taxMinor = Math.round((subtotalMinor + shippingMinor) * mockConfig.tax_rate_percent / 100);
+  const itemTaxMinor = lines.reduce((sum, line) => sum + pence(line.tax_total), 0);
+  const shippingTaxMinor = Math.round(shippingMinor * mockConfig.tax_rate_percent / 100);
+  const taxMinor = itemTaxMinor + shippingTaxMinor;
   return {
     id: 'cart_demo_' + site,
     site,
     currency_code: mockConfig.currency_code,
     region_id: config.region_id,
     items: lines,
+    item_subtotal: pounds(subtotalMinor),
+    item_tax_total: pounds(itemTaxMinor),
+    item_total: pounds(subtotalMinor + itemTaxMinor),
     subtotal: pounds(subtotalMinor),
+    shipping_subtotal: pounds(shippingMinor),
+    shipping_tax_total: pounds(shippingTaxMinor),
     shipping_total: pounds(shippingMinor),
     tax_total: pounds(taxMinor),
     total: pounds(subtotalMinor + shippingMinor + taxMinor),
