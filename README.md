@@ -64,3 +64,19 @@ The mock Medusa module is **inspired by** Medusa's concepts of carts, line items
 ## Tests
 
 `npm test` covers product isolation, pricing, search and category facets, Payload fixtures and commerce subtotal/shipping/tax calculations, plus out-of-stock and cross-site validation. Always run TypeScript and the production build too.
+
+## E-commerce-style faceted product discovery
+
+The product listing at `/alpha/products` and `/beta/products` now has a mobile-friendly filter panel and a shopping-style product grid. The controls are **functional on the 12-product synthetic dataset**, using URL parameters and the existing mock search adapter:
+
+- Category, technical attribute and **supplier** facet counts, with six products per page.
+- Minimum and maximum **starting price** (GBP, excluding VAT), and in-stock-only results.
+- Sort by relevance, product name, cheapest first or most expensive first.
+- Bounded numbered pagination that preserves selected filters.
+- Cards showing category, a non-photographic illustration, supplier, catalogue number, starting price, stock status and a link to choose a variant.
+
+A few **fictional suppliers** were added to `data/mock-products.json`; they are not Europa Biosite's actual suppliers. The `/api/search` route emits simulated Elasticsearch `aggregations.suppliers` buckets, while `/api/products` accepts the same filter query parameters. The product adapter continues to hydrate search IDs from the catalogue source, retaining the independent commerce, CMS and search concerns.
+
+Try `/api/search?site=alpha&category=Antibodies&supplier=Northstar%20Bio&stock=in&sort=price-low` or `/api/products?site=alpha&minPrice=50&maxPrice=100`.
+
+**At production scale:** these requests would need indexed facet fields, supplier eligibility, category-specific attribute schemas, multi-select filter semantics where appropriate, performant price/stock projections, deep pagination strategy and measured latency. This UI does not prove performance with 15 million products; its purpose is to demonstrate usable faceted discovery and clear replacement boundaries.
