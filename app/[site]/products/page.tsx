@@ -1,8 +1,10 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { isSite, money, parseSearchExtras, startingPrice } from '../../../lib/catalog';
 import { getCategoryContent } from '../../../lib/content-api';
 import { listProducts } from '../../../lib/product-api';
+import { productImages } from '../../../lib/product-options';
 
 type Query = Record<string, string | string[] | undefined>;
 
@@ -49,12 +51,6 @@ function FilterChoices({
     </fieldset>
   );
 }
-
-const categorySymbols: Record<string, string> = {
-  'Antibodies': '🧬',
-  'Assay kits': '🧪',
-  'Proteins': '🔬',
-};
 
 const sortNames: Record<string, string> = {
   relevance: 'Relevance',
@@ -272,9 +268,14 @@ export default async function Listing({
                     <Link href={href}
                       className="relative flex h-44 items-center justify-center bg-gradient-to-br from-slate-100 via-slate-50 to-teal-50"
                       aria-label={'View ' + product.name}>
-                      <span aria-hidden="true" className="text-6xl drop-shadow-sm">
-                        {categorySymbols[product.category] ?? '🧫'}
-                      </span>
+                      <Image
+                        src={productImages(product)[0]}
+                        alt={product.name + ' — synthetic illustration'}
+                        width={900}
+                        height={700}
+                        unoptimized
+                        className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.04]"
+                      />
                       <span className="absolute bottom-3 left-3 rounded-md bg-white/90 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-500">
                         Illustrative artwork
                       </span>
@@ -288,7 +289,7 @@ export default async function Listing({
                       </h2>
                       <p className="mt-2 text-xs text-slate-500">{product.supplier}</p>
                       <p className="mt-3 text-sm text-slate-600">
-                        {product.attribute} · {product.variants.length} pack sizes
+                        {product.attribute} · {product.variants.length} variants
                       </p>
                       <p className="mt-2 font-mono text-xs text-slate-500">
                         Ref: {product.variants[0]?.sku}
