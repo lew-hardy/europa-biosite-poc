@@ -152,3 +152,26 @@ export function previewMockCart(payload: unknown): MockCart {
     payment_method: config.payment_method,
   };
 }
+
+/**
+ * Minimal Medusa-style completion result. The real Store API uses a
+ * type-discriminated "order" or "cart" result after its checkout workflow.
+ * This helper only produces ephemeral JSON; it cannot place a real order.
+ */
+export function completeMockCart(payload: unknown, orderId: string) {
+  const cart = previewMockCart(payload);
+  if (!cart.items.length) throw new MockCommerceError('A basket cannot be empty.');
+  return {
+    simulated: true as const,
+    type: 'order' as const,
+    order: {
+      id: orderId,
+      simulated: true as const,
+      status: 'demo_only' as const,
+      payment_status: 'not_charged' as const,
+      currency_code: cart.currency_code,
+      total: cart.total,
+      cart,
+    },
+  };
+}
