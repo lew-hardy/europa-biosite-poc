@@ -1,0 +1,44 @@
+{
+  "alpha": {
+    "id": "home-alpha",
+    "site": "alpha",
+    "slug": "home",
+    "hero": {
+      "eyebrow": "Alpha Bioscience",
+      "title": "Research essentials, clearly organised",
+      "description": "Explore a fictional catalogue of antibodies, assay kits and proteins for laboratory research.",
+      "ctaLabel": "Browse the catalogue"
+    },
+    "sections": [
+      {
+        "heading": "Research product discovery",
+        "body": "Find products by catalogue number, scientific category or research attribute."
+      },
+      {
+        "heading": "Built for clear information",
+        "body": "Product details and availability are shown separately from editorial site content."
+      }
+    ]
+  },
+  "beta": {
+    "id": "home-beta",
+    "site": "beta",
+    "slug": "home",
+    "hero": {
+      "eyebrow": "Beta Research",
+      "title": "Explore the tools behind discovery",
+      "description": "Discover a sample scientific product range and browse the technical information relevant to your work.",
+      "ctaLabel": "Explore products"
+    },
+    "sections": [
+      {
+        "heading": "Browse by research area",
+        "body": "Search antibodies, assays and proteins using consistent catalogue data."
+      },
+      {
+        "heading": "Focused scientific content",
+        "body": "Editorial text is managed independently of product prices and stock."
+      }
+    ]
+  }
+}
