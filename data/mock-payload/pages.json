@@ -18,7 +18,9 @@
         "heading": "Built for clear information",
         "body": "Product details and availability are shown separately from editorial site content."
       }
-    ]
+    ],
+    "createdAt": "2026-11-01T00:00:00.000Z",
+    "updatedAt": "2026-11-20T00:00:00.000Z"
   },
   "beta": {
     "id": "home-beta",
@@ -39,6 +41,8 @@
         "heading": "Focused scientific content",
         "body": "Editorial text is managed independently of product prices and stock."
       }
-    ]
+    ],
+    "createdAt": "2026-11-01T00:00:00.000Z",
+    "updatedAt": "2026-11-20T00:00:00.000Z"
   }
 }
