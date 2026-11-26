@@ -1,0 +1,20 @@
+{
+  "currency_code": "gbp",
+  "tax_rate_percent": 20,
+  "regions": {
+    "alpha": {
+      "region_id": "reg_alpha_uk",
+      "shipping_method": "Demo standard delivery",
+      "shipping_price": 7.5,
+      "free_shipping_from": 150,
+      "payment_method": "Simulated payment — no charge"
+    },
+    "beta": {
+      "region_id": "reg_beta_uk",
+      "shipping_method": "Demo standard delivery",
+      "shipping_price": 9,
+      "free_shipping_from": 200,
+      "payment_method": "Simulated payment — no charge"
+    }
+  }
+}
