@@ -101,6 +101,10 @@ export default async function Listing({
   };
   const start = result.total ? (result.page - 1) * result.pageSize + 1 : 0;
   const end = Math.min(result.page * result.pageSize, result.total);
+  // Keep pagination bounded even when a real index returns millions of pages.
+  const pageCount = Math.min(5, result.pages);
+  const firstPage = Math.max(1, Math.min(result.page - 2, result.pages - pageCount + 1));
+  const pageNumbers = Array.from({ length: pageCount }, (_, index) => firstPage + index);
   const activeFilters = [
     category,
     supplier,
@@ -317,7 +321,7 @@ export default async function Listing({
                 <Link className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold hover:border-teal-700"
                   href={pageHref(result.page - 1)}>Previous</Link>
               )}
-              {Array.from({ length: result.pages }, (_, index) => index + 1).map((number) => (
+              {pageNumbers.map((number) => (
                 <Link key={number} href={pageHref(number)} aria-current={number === result.page ? 'page' : undefined}
                   className={'rounded-lg border px-4 py-2 text-sm font-semibold ' + (
                     number === result.page
