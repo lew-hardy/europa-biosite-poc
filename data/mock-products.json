@@ -34,7 +34,8 @@
           }
         }
       }
-    ]
+    ],
+    "supplier": "Northstar Bio"
   },
   {
     "id": "anti-cd4-antibody",
@@ -71,7 +72,8 @@
           }
         }
       }
-    ]
+    ],
+    "supplier": "HelixLab Research"
   },
   {
     "id": "anti-gapdh-antibody",
@@ -108,7 +110,8 @@
           }
         }
       }
-    ]
+    ],
+    "supplier": "CellAxis Scientific"
   },
   {
     "id": "anti-cd8-antibody",
@@ -137,7 +140,8 @@
           }
         }
       }
-    ]
+    ],
+    "supplier": "Meridian Life Sciences"
   },
   {
     "id": "il-6-elisa-kit",
@@ -166,7 +170,8 @@
           }
         }
       }
-    ]
+    ],
+    "supplier": "Northstar Bio"
   },
   {
     "id": "tnf-alpha-elisa-kit",
@@ -203,7 +208,8 @@
           }
         }
       }
-    ]
+    ],
+    "supplier": "HelixLab Research"
   },
   {
     "id": "il-10-elisa-kit",
@@ -240,7 +246,8 @@
           }
         }
       }
-    ]
+    ],
+    "supplier": "CellAxis Scientific"
   },
   {
     "id": "atp-assay-kit",
@@ -269,7 +276,8 @@
           }
         }
       }
-    ]
+    ],
+    "supplier": "Meridian Life Sciences"
   },
   {
     "id": "recombinant-il-2",
@@ -306,7 +314,8 @@
           }
         }
       }
-    ]
+    ],
+    "supplier": "Northstar Bio"
   },
   {
     "id": "recombinant-egf",
@@ -335,7 +344,8 @@
           }
         }
       }
-    ]
+    ],
+    "supplier": "HelixLab Research"
   },
   {
     "id": "recombinant-fgf2",
@@ -372,7 +382,8 @@
           }
         }
       }
-    ]
+    ],
+    "supplier": "CellAxis Scientific"
   },
   {
     "id": "recombinant-insulin",
@@ -401,6 +412,7 @@
           }
         }
       }
-    ]
+    ],
+    "supplier": "Meridian Life Sciences"
   }
 ]
