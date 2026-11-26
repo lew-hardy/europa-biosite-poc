@@ -115,7 +115,7 @@ export function search(
       return exact(b) - exact(a) || a.name.localeCompare(b.name);
     });
 
-  const pageSize = 6;
+  const pageSize = 8;
   const total = filtered.length;
   const pages = Math.max(1, Math.ceil(total / pageSize));
   const current = Math.min(pages, Math.max(1, Number.isSafeInteger(page) ? page : 1));
