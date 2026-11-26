@@ -414,5 +414,128 @@
       }
     ],
     "supplier": "Meridian Life Sciences"
+  },
+  {
+    "id": "anti-cd19-demo-antibody",
+    "name": "Anti-CD19 antibody — example range",
+    "category": "Antibodies",
+    "attribute": "Rat",
+    "supplier": "Atlas Cell Science",
+    "description": "Synthetic research antibody illustrating a product with independently selectable conjugation and pack size. All values and images are fictional.",
+    "images": [
+      "/mock-products/antibody-front.svg",
+      "/mock-products/antibody-side.svg",
+      "/mock-products/antibody-box.svg"
+    ],
+    "variants": [
+      {
+        "sku": "BIO-1020-U50",
+        "size": "50 µg",
+        "options": {
+          "Conjugation": "Unconjugated",
+          "Pack size": "50 µg"
+        },
+        "offers": {
+          "alpha": {
+            "price": 68,
+            "stock": 14
+          },
+          "beta": {
+            "price": 77,
+            "stock": 7
+          }
+        }
+      },
+      {
+        "sku": "BIO-1020-U100",
+        "size": "100 µg",
+        "options": {
+          "Conjugation": "Unconjugated",
+          "Pack size": "100 µg"
+        },
+        "offers": {
+          "alpha": {
+            "price": 115,
+            "stock": 5
+          },
+          "beta": {
+            "price": 126,
+            "stock": 0
+          }
+        }
+      },
+      {
+        "sku": "BIO-1020-F50",
+        "size": "50 µg",
+        "options": {
+          "Conjugation": "FITC",
+          "Pack size": "50 µg"
+        },
+        "offers": {
+          "alpha": {
+            "price": 92,
+            "stock": 14
+          },
+          "beta": {
+            "price": 101,
+            "stock": 7
+          }
+        }
+      },
+      {
+        "sku": "BIO-1020-F100",
+        "size": "100 µg",
+        "options": {
+          "Conjugation": "FITC",
+          "Pack size": "100 µg"
+        },
+        "offers": {
+          "alpha": {
+            "price": 139,
+            "stock": 0
+          },
+          "beta": {
+            "price": 150,
+            "stock": 6
+          }
+        }
+      },
+      {
+        "sku": "BIO-1020-P50",
+        "size": "50 µg",
+        "options": {
+          "Conjugation": "PE",
+          "Pack size": "50 µg"
+        },
+        "offers": {
+          "alpha": {
+            "price": 105,
+            "stock": 8
+          },
+          "beta": {
+            "price": 114,
+            "stock": 0
+          }
+        }
+      },
+      {
+        "sku": "BIO-1020-P100",
+        "size": "100 µg",
+        "options": {
+          "Conjugation": "PE",
+          "Pack size": "100 µg"
+        },
+        "offers": {
+          "alpha": {
+            "price": 152,
+            "stock": 5
+          },
+          "beta": {
+            "price": 163,
+            "stock": 6
+          }
+        }
+      }
+    ]
   }
 ]
