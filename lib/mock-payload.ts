@@ -5,6 +5,8 @@ import categoryPages from '../data/mock-payload/category-pages.json' with { type
 // Synthetic Payload-like content. No Payload server or admin panel is running.
 export type HomePageContent = {
   id: string;
+  createdAt: string;
+  updatedAt: string;
   site: Site;
   slug: string;
   hero: {
@@ -18,6 +20,8 @@ export type HomePageContent = {
 
 export type CategoryPageContent = {
   id: string;
+  createdAt: string;
+  updatedAt: string;
   site: Site;
   slug: string;
   category: string;
@@ -38,7 +42,9 @@ export function getMockCategoryPage(
   );
 }
 
-// A minimal response envelope resembling Payload's collection REST responses.
+// Minimal subset of a Payload find() response. In a real CMS the fields
+// and timestamps come from its configured collections and the pagination
+// metadata is computed by Payload, not hard-coded for our one-document demo.
 export function collectionResponse<T>(docs: T[]) {
   return {
     docs,
@@ -46,7 +52,10 @@ export function collectionResponse<T>(docs: T[]) {
     limit: 10,
     totalPages: 1,
     page: 1,
+    pagingCounter: docs.length ? 1 : 0,
     hasPrevPage: false,
     hasNextPage: false,
+    prevPage: null,
+    nextPage: null,
   };
 }

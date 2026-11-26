@@ -1,4 +1,4 @@
-# Multi-storefront product discovery and checkout — interview proof of concept
+# Multi-storefront product discovery and checkout — technical proof of concept
 
 A small Next.js App Router / React / TypeScript demo using entirely synthetic research products. Requires Node.js 22. No environment variables or external services by default.
 
