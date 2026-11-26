@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700" role="img" aria-label="ANTIBODY - synthetic product illustration">
+<defs>
+  <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f8fbfe"/><stop offset="1" stop-color="#e5f4f1"/></linearGradient>
+  <linearGradient id="glass" x2="1"><stop stop-color="#bcd5dc" stop-opacity=".9"/><stop offset=".27" stop-color="#fff" stop-opacity=".95"/><stop offset=".67" stop-color="#f1fafb"/><stop offset="1" stop-color="#9ebecb" stop-opacity=".85"/></linearGradient>
+  <linearGradient id="cap" x2="1"><stop stop-color="#154e52"/><stop offset=".5" stop-color="#0f766e"/><stop offset="1" stop-color="#143b45"/></linearGradient>
+  <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="16"/></filter>
+</defs>
+<rect width="900" height="700" fill="url(#bg)"/>
+<circle cx="120" cy="100" r="190" fill="#d9eeec" opacity=".5"/>
+<circle cx="760" cy="590" r="270" fill="#c8e8e6" opacity=".35"/>
+<path d="M110 573H790" stroke="#bed9db" stroke-width="2"/>
+<ellipse cx="455" cy="574" rx="210" ry="25" fill="#6b8b99" opacity=".16" filter="url(#shadow)"/>
+
+ <g>
+ <rect x="326" y="186" width="250" height="361" rx="28" fill="url(#glass)" stroke="#97bfc5" stroke-width="3"/>
+ <rect x="343" y="144" width="216" height="77" rx="13" fill="url(#cap)"/>
+ <path d="M351 178H551" stroke="#a8e8dd" stroke-width="4" opacity=".5"/>
+ <rect x="343" y="305" width="216" height="171" rx="12" fill="#fff" stroke="#bddbdc" stroke-width="2"/>
+ <rect x="343" y="305" width="216" height="17" rx="4" fill="#0f766e"/>
+ <text x="451" y="358" text-anchor="middle" fill="#244954" font-family="Arial" font-size="22" font-weight="700">ANTIBODY</text>
+ <text x="451" y="395" text-anchor="middle" fill="#365e68" font-family="Arial" font-size="15">Research sample</text>
+ <text x="451" y="425" text-anchor="middle" fill="#61858a" font-family="Arial" font-size="13">ILLUSTRATION</text>
+ </g>
+<text x="44" y="58" fill="#0f766e" font-family="Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="4">ANTIBODY</text>
+<text x="44" y="655" fill="#65808a" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">STYLISED GLASS VIAL · NOT A PRODUCT PHOTO</text>
+</svg>
