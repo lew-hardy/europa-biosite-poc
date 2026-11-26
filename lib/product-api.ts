@@ -1,0 +1,55 @@
+import { cache } from 'react';
+import {
+  getProduct as getMockProduct,
+  search as searchMockProducts,
+} from './catalog';
+import type { Product, Site } from './catalog';
+
+export type ProductSearchResults = ReturnType<typeof searchMockProducts>;
+export type ProductSearchOptions = {
+  q?: string;
+  category?: string;
+  attribute?: string;
+  page?: number;
+};
+
+// Swappable server-side product data adapter.
+// Without an upstream URL it uses the mock source shared by /api/products.
+// This avoids calling our own Route Handler from a Server Component.
+function upstreamEndpoint(path: string, params: URLSearchParams): URL | undefined {
+  const base = process.env.UPSTREAM_PRODUCT_API_URL;
+  if (!base) return undefined;
+  // Example: UPSTREAM_PRODUCT_API_URL=https://example.com/api
+  const url = new URL(path, `${base.replace(/\/+$/, '')}/`);
+  url.search = params.toString();
+  return url;
+}
+
+export async function listProducts(
+  site: Site,
+  options: ProductSearchOptions = {},
+): Promise<ProductSearchResults> {
+  const q = options.q ?? '';
+  const category = options.category ?? '';
+  const attribute = options.attribute ?? '';
+  const page = options.page ?? 1;
+  const url = upstreamEndpoint('products', new URLSearchParams({
+    site, q, category, attribute, page: String(page),
+  }));
+
+  if (!url) return searchMockProducts(site, q, category, attribute, page);
+
+  const response = await fetch(url, { cache: 'no-store' });
+  if (!response.ok) throw new Error(`Product API returned ${response.status} while searching.`);
+  return (await response.json()) as ProductSearchResults;
+}
+
+export const loadProduct = cache(async (site: Site, id: string): Promise<Product | undefined> => {
+  const url = upstreamEndpoint(`products/${encodeURIComponent(id)}`, new URLSearchParams({ site }));
+  if (!url) return getMockProduct(site, id);
+
+  const response = await fetch(url, { cache: 'no-store' });
+  if (response.status === 404) return undefined;
+  if (!response.ok) throw new Error(`Product API returned ${response.status} for ${id}.`);
+  return (await response.json()) as Product;
+});

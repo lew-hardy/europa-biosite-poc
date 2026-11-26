@@ -1,0 +1,406 @@
+[
+  {
+    "id": "anti-cd3-antibody",
+    "name": "Anti-CD3 antibody",
+    "category": "Antibodies",
+    "attribute": "Rabbit",
+    "description": "Illustrative Anti-CD3 antibody for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1000-1",
+        "size": "Small",
+        "offers": {
+          "alpha": {
+            "price": 45,
+            "stock": 0
+          },
+          "beta": {
+            "price": 52,
+            "stock": 0
+          }
+        }
+      },
+      {
+        "sku": "BIO-1000-2",
+        "size": "Large",
+        "offers": {
+          "alpha": {
+            "price": 75,
+            "stock": 12
+          },
+          "beta": {
+            "price": 82,
+            "stock": 8
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "anti-cd4-antibody",
+    "name": "Anti-CD4 antibody",
+    "category": "Antibodies",
+    "attribute": "Mouse",
+    "description": "Illustrative Anti-CD4 antibody for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1001-1",
+        "size": "Small",
+        "offers": {
+          "alpha": {
+            "price": 53,
+            "stock": 13
+          },
+          "beta": {
+            "price": 60,
+            "stock": 9
+          }
+        }
+      },
+      {
+        "sku": "BIO-1001-2",
+        "size": "Large",
+        "offers": {
+          "alpha": {
+            "price": 83,
+            "stock": 13
+          },
+          "beta": {
+            "price": 90,
+            "stock": 9
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "anti-gapdh-antibody",
+    "name": "Anti-GAPDH antibody",
+    "category": "Antibodies",
+    "attribute": "Rabbit",
+    "description": "Illustrative Anti-GAPDH antibody for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1002-1",
+        "size": "Small",
+        "offers": {
+          "alpha": {
+            "price": 61,
+            "stock": 14
+          },
+          "beta": {
+            "price": 68,
+            "stock": 10
+          }
+        }
+      },
+      {
+        "sku": "BIO-1002-2",
+        "size": "Large",
+        "offers": {
+          "alpha": {
+            "price": 91,
+            "stock": 14
+          },
+          "beta": {
+            "price": 98,
+            "stock": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "anti-cd8-antibody",
+    "name": "Anti-CD8 antibody",
+    "category": "Antibodies",
+    "attribute": "Mouse",
+    "description": "Illustrative Anti-CD8 antibody for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1003-1",
+        "size": "Small",
+        "offers": {
+          "alpha": {
+            "price": 69,
+            "stock": 15
+          }
+        }
+      },
+      {
+        "sku": "BIO-1003-2",
+        "size": "Large",
+        "offers": {
+          "alpha": {
+            "price": 99,
+            "stock": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "il-6-elisa-kit",
+    "name": "IL-6 ELISA kit",
+    "category": "Assay kits",
+    "attribute": "Human",
+    "description": "Illustrative IL-6 ELISA kit for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1004-1",
+        "size": "Small",
+        "offers": {
+          "beta": {
+            "price": 84,
+            "stock": 12
+          }
+        }
+      },
+      {
+        "sku": "BIO-1004-2",
+        "size": "Large",
+        "offers": {
+          "beta": {
+            "price": 114,
+            "stock": 12
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tnf-alpha-elisa-kit",
+    "name": "TNF-alpha ELISA kit",
+    "category": "Assay kits",
+    "attribute": "Human",
+    "description": "Illustrative TNF-alpha ELISA kit for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1005-1",
+        "size": "Small",
+        "offers": {
+          "alpha": {
+            "price": 85,
+            "stock": 17
+          },
+          "beta": {
+            "price": 92,
+            "stock": 13
+          }
+        }
+      },
+      {
+        "sku": "BIO-1005-2",
+        "size": "Large",
+        "offers": {
+          "alpha": {
+            "price": 115,
+            "stock": 17
+          },
+          "beta": {
+            "price": 122,
+            "stock": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "il-10-elisa-kit",
+    "name": "IL-10 ELISA kit",
+    "category": "Assay kits",
+    "attribute": "Mouse",
+    "description": "Illustrative IL-10 ELISA kit for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1006-1",
+        "size": "Small",
+        "offers": {
+          "alpha": {
+            "price": 93,
+            "stock": 18
+          },
+          "beta": {
+            "price": 100,
+            "stock": 0
+          }
+        }
+      },
+      {
+        "sku": "BIO-1006-2",
+        "size": "Large",
+        "offers": {
+          "alpha": {
+            "price": 123,
+            "stock": 18
+          },
+          "beta": {
+            "price": 130,
+            "stock": 14
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "atp-assay-kit",
+    "name": "ATP assay kit",
+    "category": "Assay kits",
+    "attribute": "Universal",
+    "description": "Illustrative ATP assay kit for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1007-1",
+        "size": "Small",
+        "offers": {
+          "alpha": {
+            "price": 101,
+            "stock": 19
+          }
+        }
+      },
+      {
+        "sku": "BIO-1007-2",
+        "size": "Large",
+        "offers": {
+          "alpha": {
+            "price": 131,
+            "stock": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "recombinant-il-2",
+    "name": "Recombinant IL-2",
+    "category": "Proteins",
+    "attribute": "Human",
+    "description": "Illustrative Recombinant IL-2 for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1008-1",
+        "size": "Small",
+        "offers": {
+          "alpha": {
+            "price": 109,
+            "stock": 0
+          },
+          "beta": {
+            "price": 116,
+            "stock": 16
+          }
+        }
+      },
+      {
+        "sku": "BIO-1008-2",
+        "size": "Large",
+        "offers": {
+          "alpha": {
+            "price": 139,
+            "stock": 20
+          },
+          "beta": {
+            "price": 146,
+            "stock": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "recombinant-egf",
+    "name": "Recombinant EGF",
+    "category": "Proteins",
+    "attribute": "Human",
+    "description": "Illustrative Recombinant EGF for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1009-1",
+        "size": "Small",
+        "offers": {
+          "beta": {
+            "price": 124,
+            "stock": 0
+          }
+        }
+      },
+      {
+        "sku": "BIO-1009-2",
+        "size": "Large",
+        "offers": {
+          "beta": {
+            "price": 154,
+            "stock": 17
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "recombinant-fgf2",
+    "name": "Recombinant FGF2",
+    "category": "Proteins",
+    "attribute": "Mouse",
+    "description": "Illustrative Recombinant FGF2 for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1010-1",
+        "size": "Small",
+        "offers": {
+          "alpha": {
+            "price": 125,
+            "stock": 22
+          },
+          "beta": {
+            "price": 132,
+            "stock": 18
+          }
+        }
+      },
+      {
+        "sku": "BIO-1010-2",
+        "size": "Large",
+        "offers": {
+          "alpha": {
+            "price": 155,
+            "stock": 22
+          },
+          "beta": {
+            "price": 162,
+            "stock": 18
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "recombinant-insulin",
+    "name": "Recombinant insulin",
+    "category": "Proteins",
+    "attribute": "Human",
+    "description": "Illustrative Recombinant insulin for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1011-1",
+        "size": "Small",
+        "offers": {
+          "alpha": {
+            "price": 133,
+            "stock": 23
+          }
+        }
+      },
+      {
+        "sku": "BIO-1011-2",
+        "size": "Large",
+        "offers": {
+          "alpha": {
+            "price": 163,
+            "stock": 0
+          }
+        }
+      }
+    ]
+  }
+]
