@@ -23,7 +23,9 @@ export type DemoOrder = {
   simulated: true;
   status: 'demo_only';
   payment_status: 'not_charged';
+  currency_code: string;
+  total: number;
   cart: MockCart;
 };
 export const simulateOrder = (site: Site, items: CartSelection[]) =>
-  postCommerce<{ simulated: true; order: DemoOrder }>('orders', site, items);
+  postCommerce<{ simulated: true; type: 'order'; order: DemoOrder }>('orders', site, items);
