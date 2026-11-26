@@ -92,3 +92,9 @@ Product cards and detail pages use local, clearly labelled **synthetic SVG illus
 `Product.variants[].options` is optional. Existing products continue to use `size` as their single **Pack size** selection. The added fictional `anti-cd19-demo-antibody` product contains six SKUs across **Conjugation** and **Pack size**; selecting a combination resolves a real record from the mock product data and updates the SKU, storefront price and stock indication. The add-to-basket control passes that specific SKU to the existing server-validated commerce mock. No price is trusted from the browser.
 
 The selector's pure matching helpers live in `lib/product-options.ts`; `tests/product-options.test.mjs` checks combinations, legacy sizes, storefront isolation, asset references and basket validation. The images and product specifications are fictitious.
+
+## Loading states
+
+Next.js route-level `loading.tsx` components provide accessible, Tailwind-only skeletons for the storefront, catalogue, product details and basket; the basket client component also uses the placeholder while browser selections and server-side totals are loading. Animations use `motion-safe:animate-pulse` and respect reduced-motion preferences.
+
+**Demonstration-specific latency:** the products listing intentionally pauses for **1.1 seconds** on each server render so visitors can see its skeleton. The storefront's Products navigation and homepage catalogue link disable prefetch to make that transition visible. This delay is not representative of actual search/API latency and should be removed before production use. Other pages and the APIs have no artificial delay.

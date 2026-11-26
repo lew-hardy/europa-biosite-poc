@@ -59,6 +59,8 @@ const sortNames: Record<string, string> = {
   'price-high': 'Price: high to low',
 };
 
+export const dynamic = 'force-dynamic';
+
 export default async function Listing({
   params,
   searchParams,
@@ -68,6 +70,11 @@ export default async function Listing({
 }) {
   const { site } = await params;
   if (!isSite(site)) notFound();
+
+  // Demo-only: intentionally make the PLP skeleton visible during transitions.
+  // Remove this fixed delay before real production use; do not add artificial
+  // latency to product APIs or other storefront pages.
+  await new Promise<void>((resolve) => setTimeout(resolve, 1100));
 
   const query = await searchParams;
   const filters = new URLSearchParams();

@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { CartSkeleton } from './loading-skeletons';
 import { useEffect, useState } from 'react';
 import { money } from '../lib/catalog';
 import type { Site } from '../lib/catalog';
@@ -70,7 +71,7 @@ export default function DemoCart({ site }: { site: Site }) {
     }
   }
 
-  if (!hydrated) return <p className="mt-6 text-slate-600">Opening demo basket…</p>;
+  if (!hydrated) return <CartSkeleton />;
 
   if (order) return (
     <section className="mt-6 rounded-xl border border-teal-200 bg-white p-7">
@@ -99,7 +100,7 @@ export default function DemoCart({ site }: { site: Site }) {
           </Link>
         </div>
       )}
-      {loading && <p role="status" className="my-4">Recalculating demo totals…</p>}
+      {loading && <CartSkeleton />}
       {error && <p role="alert" className="my-4 rounded border border-red-200 bg-red-50 p-4 text-red-800">{error}</p>}
       {cart && !loading && (
         <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">

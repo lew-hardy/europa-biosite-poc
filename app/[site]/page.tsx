@@ -35,6 +35,7 @@ export default async function StorefrontHome({ params }: Props) {
         </p>
         <Link
           href={`/${site}/products`}
+          prefetch={false}
           className="mt-7 inline-block rounded bg-teal-500 px-6 py-3 font-semibold text-slate-950"
         >
           {content.hero.ctaLabel}

@@ -21,7 +21,7 @@ export default async function SiteLayout({
           </Link>
           <nav aria-label="Storefront navigation" className="flex gap-5 text-sm font-semibold">
             <Link href={'/' + site} className="hover:underline">Home</Link>
-            <Link href={'/' + site + '/products'} className="hover:underline">Products</Link>
+            <Link href={'/' + site + '/products'} prefetch={false} className="hover:underline">Products</Link>
             <Link href={'/' + site + '/cart'} className="hover:underline">Basket (demo)</Link>
           </nav>
         </div>
