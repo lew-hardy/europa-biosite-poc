@@ -1,2 +1,5 @@
 import { redirect } from 'next/navigation';
-export default function Home(){redirect('/alpha/products');}
+
+export default function Home() {
+  redirect('/alpha');
+}

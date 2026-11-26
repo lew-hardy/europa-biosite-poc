@@ -1,0 +1,50 @@
+[
+  {
+    "id": "category-alpha-antibodies",
+    "site": "alpha",
+    "slug": "antibodies",
+    "category": "Antibodies",
+    "title": "Antibodies for research",
+    "description": "Explore illustrative antibodies for common research targets. Filter by technical attribute and compare available pack sizes."
+  },
+  {
+    "id": "category-alpha-assay-kits",
+    "site": "alpha",
+    "slug": "assay-kits",
+    "category": "Assay kits",
+    "title": "Research assay kits",
+    "description": "Browse example assays for a variety of applications and sample types."
+  },
+  {
+    "id": "category-alpha-proteins",
+    "site": "alpha",
+    "slug": "proteins",
+    "category": "Proteins",
+    "title": "Recombinant proteins",
+    "description": "Find illustrative recombinant proteins and compare their available variants."
+  },
+  {
+    "id": "category-beta-antibodies",
+    "site": "beta",
+    "slug": "antibodies",
+    "category": "Antibodies",
+    "title": "Explore antibody reagents",
+    "description": "Find example antibodies for laboratory workflows, with filtering by technical attributes."
+  },
+  {
+    "id": "category-beta-assay-kits",
+    "site": "beta",
+    "slug": "assay-kits",
+    "category": "Assay kits",
+    "title": "Assays for scientific discovery",
+    "description": "Discover example assay kits and narrow results by research requirements."
+  },
+  {
+    "id": "category-beta-proteins",
+    "site": "beta",
+    "slug": "proteins",
+    "category": "Proteins",
+    "title": "Protein research products",
+    "description": "Browse example recombinant proteins for laboratory research."
+  }
+]
