@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { isSite, money } from '../../../lib/catalog';
+import { isSite, money, parseSearchExtras, startingPrice } from '../../../lib/catalog';
 import { getCategoryContent } from '../../../lib/content-api';
 import { listProducts } from '../../../lib/product-api';
 
@@ -9,6 +9,59 @@ type Query = Record<string, string | string[] | undefined>;
 function first(value: Query[string]): string {
   return typeof value === 'string' ? value : '';
 }
+
+function FilterChoices({
+  name,
+  title,
+  current,
+  choices,
+  allLabel,
+}: {
+  name: 'category' | 'attribute' | 'supplier';
+  title: string;
+  current: string;
+  choices: [string, number][];
+  allLabel: string;
+}) {
+  const options = current && !choices.some(([label]) => label === current)
+    ? [...choices, [current, 0] as [string, number]]
+    : choices;
+
+  return (
+    <fieldset className="border-t border-slate-200 py-5">
+      <legend className="sr-only">{title}</legend>
+      <h3 className="mb-3 font-bold text-slate-900">{title}</h3>
+      <div className="space-y-3">
+        <label className="flex cursor-pointer items-center gap-3 text-sm">
+          <input type="radio" name={name} value="" defaultChecked={!current}
+            className="accent-teal-700" />
+          <span>All {allLabel}</span>
+        </label>
+        {options.map(([label, count]) => (
+          <label key={label} className="flex cursor-pointer items-center gap-3 text-sm">
+            <input type="radio" name={name} value={label} defaultChecked={current === label}
+              className="accent-teal-700" />
+            <span className="min-w-0 flex-1 text-slate-700">{label}</span>
+            <span className="tabular-nums text-slate-400">{count}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+const categorySymbols: Record<string, string> = {
+  'Antibodies': '🧬',
+  'Assay kits': '🧪',
+  'Proteins': '🔬',
+};
+
+const sortNames: Record<string, string> = {
+  relevance: 'Relevance',
+  name: 'Name: A to Z',
+  'price-low': 'Price: low to high',
+  'price-high': 'Price: high to low',
+};
 
 export default async function Listing({
   params,
@@ -21,152 +74,274 @@ export default async function Listing({
   if (!isSite(site)) notFound();
 
   const query = await searchParams;
+  const filters = new URLSearchParams();
+  for (const [key, value] of Object.entries(query)) {
+    if (typeof value === 'string') filters.set(key, value);
+  }
+
   const q = first(query.q);
   const category = first(query.category);
   const attribute = first(query.attribute);
-  const page = Number(first(query.page) || 1);
-  const base = `/${site}/products`;
+  const page = Number(first(query.page) || '1');
+  const extras = parseSearchExtras(filters);
+  const supplier = extras.supplier ?? '';
+  const sort = extras.sort ?? 'relevance';
+  const base = '/' + site + '/products';
 
-  // Product discovery and editorial content come from different adapters.
+  // Search facets and editorial copy originate from separate data adapters.
   const [result, editorial] = await Promise.all([
-    listProducts(site, { q, category, attribute, page }),
+    listProducts(site, { q, category, attribute, page, ...extras }),
     category ? getCategoryContent(site, category) : Promise.resolve(undefined),
   ]);
 
-  const pageHref = (nextPage: number) =>
-    `${base}?${new URLSearchParams({
-      q,
-      category,
-      attribute,
-      page: String(nextPage),
-    })}`;
+  const pageHref = (nextPage: number) => {
+    const params = new URLSearchParams(filters);
+    params.set('page', String(nextPage));
+    return base + '?' + params.toString();
+  };
+  const start = result.total ? (result.page - 1) * result.pageSize + 1 : 0;
+  const end = Math.min(result.page * result.pageSize, result.total);
+  // Keep pagination bounded even when a real index returns millions of pages.
+  const pageCount = Math.min(5, result.pages);
+  const firstPage = Math.max(1, Math.min(result.page - 2, result.pages - pageCount + 1));
+  const pageNumbers = Array.from({ length: pageCount }, (_, index) => firstPage + index);
+  const activeFilters = [
+    category,
+    supplier,
+    attribute,
+    extras.inStockOnly ? 'In stock' : '',
+    extras.minPrice !== undefined ? 'From ' + money(extras.minPrice) : '',
+    extras.maxPrice !== undefined ? 'Up to ' + money(extras.maxPrice) : '',
+  ].filter(Boolean);
 
   return (
     <>
-      <p className="text-sm font-semibold uppercase tracking-widest text-teal-700">
-        Research catalogue
-      </p>
-      <h1 className="mt-2 text-4xl font-bold">Find research products</h1>
-      <p className="mt-3 text-slate-600">
-        Search by product name, catalogue number or technical attribute.
-      </p>
+      <nav aria-label="Breadcrumb" className="mb-5 flex gap-2 text-sm text-slate-500">
+        <Link href={'/' + site} className="hover:text-teal-800 hover:underline">Home</Link>
+        <span aria-hidden="true">/</span>
+        <span className="font-medium text-slate-700">All products</span>
+      </nav>
+      <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal-700">
+            Product discovery
+          </p>
+          <h1 className="mt-2 text-4xl font-bold tracking-tight text-slate-950">
+            Research products
+          </h1>
+          <p className="mt-3 max-w-2xl text-slate-600">
+            Find reagents, antibodies and laboratory essentials. Use the filters to narrow
+            the sample catalogue by category, supplier, technical property, price and availability.
+          </p>
+        </div>
+        <div className="rounded-full border border-teal-200 bg-teal-50 px-4 py-2 text-xs font-semibold text-teal-800">
+          Synthetic catalogue demo
+        </div>
+      </div>
 
       {editorial && (
-        <aside className="mt-6 rounded-xl border border-teal-200 bg-teal-50 p-5">
-          <h2 className="text-xl font-bold">{editorial.title}</h2>
-          <p className="mt-2 text-slate-700">{editorial.description}</p>
+        <aside className="mb-7 rounded-2xl border border-teal-100 bg-teal-50 p-5">
+          <h2 className="text-xl font-bold text-slate-900">{editorial.title}</h2>
+          <p className="mt-2 text-sm text-slate-700">{editorial.description}</p>
         </aside>
       )}
 
-      <form
-        action={base}
-        className="mt-7 grid gap-4 rounded-xl border border-slate-200 bg-white p-5 md:grid-cols-4"
-      >
-        <label className="md:col-span-2 text-sm font-semibold">
-          Search
-          <input
-            name="q"
-            defaultValue={q}
-            placeholder="e.g. BIO-1000-1 or Rabbit"
-            className="mt-2 w-full rounded border border-slate-300 p-3 font-normal"
-          />
-        </label>
-        <label className="text-sm font-semibold">
-          Category
-          <select
-            name="category"
-            defaultValue={category}
-            className="mt-2 w-full rounded border border-slate-300 p-3 font-normal"
-          >
-            <option value="">All categories</option>
-            {category && !result.categories.some(([name]) => name === category) && (
-              <option value={category}>{category} (0)</option>
-            )}
-            {result.categories.map(([name, count]) => (
-              <option key={name} value={name}>{name} ({count})</option>
-            ))}
-          </select>
-        </label>
-        <label className="text-sm font-semibold">
-          Technical attribute
-          <select
-            name="attribute"
-            defaultValue={attribute}
-            className="mt-2 w-full rounded border border-slate-300 p-3 font-normal"
-          >
-            <option value="">All attributes</option>
-            {attribute && !result.attributes.some(([name]) => name === attribute) && (
-              <option value={attribute}>{attribute} (0)</option>
-            )}
-            {result.attributes.map(([name, count]) => (
-              <option key={name} value={name}>{name} ({count})</option>
-            ))}
-          </select>
-        </label>
-        <div className="flex items-center gap-4 md:col-span-4">
-          <button className="rounded bg-teal-700 px-6 py-3 font-semibold text-white">
-            Search products
-          </button>
-          <Link href={base} className="text-sm underline">Clear filters</Link>
-        </div>
-      </form>
+      <div className="grid items-start gap-7 lg:grid-cols-[265px_minmax(0,1fr)]">
+        <aside className="rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <details open className="group">
+            <summary className="cursor-pointer list-none border-b border-slate-200 px-5 py-4 text-lg font-bold text-slate-950">
+              Filters <span aria-hidden="true" className="float-right text-teal-700">⌄</span>
+            </summary>
+            <form action={base} className="px-5 pb-5">
+              <input type="hidden" name="sort" value={sort} />
+              <div className="py-5">
+                <label htmlFor="catalogue-query" className="mb-2 block text-sm font-bold">
+                  Search catalogue
+                </label>
+                <input id="catalogue-query" type="search" name="q" defaultValue={q}
+                  placeholder="Name or catalogue number"
+                  className="w-full rounded-lg border border-slate-300 bg-white p-3 text-sm" />
+              </div>
 
-      <p className="my-6 font-semibold">{result.total} logical products found</p>
+              <FilterChoices name="category" title="Category" current={category}
+                choices={result.categories} allLabel="categories" />
+              <FilterChoices name="supplier" title="Supplier" current={supplier}
+                choices={result.suppliers} allLabel="suppliers" />
+              <FilterChoices name="attribute" title="Technical attribute" current={attribute}
+                choices={result.attributes} allLabel="attributes" />
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        {result.items.map((product) => (
-          <article
-            key={product.id}
-            className="rounded-xl border border-slate-200 bg-white p-6"
-          >
-            <p className="text-xs font-semibold uppercase text-teal-700">
-              {product.category}
-            </p>
-            <h2 className="mt-2 text-xl font-bold">
-              <Link className="hover:underline" href={`${base}/${product.id}`}>
-                {product.name}
+              <fieldset className="border-t border-slate-200 py-5">
+                <legend className="mb-3 font-bold text-slate-900">Availability</legend>
+                <label className="flex cursor-pointer items-center gap-3 text-sm text-slate-700">
+                  <input type="checkbox" name="stock" value="in"
+                    defaultChecked={extras.inStockOnly} className="h-4 w-4 accent-teal-700" />
+                  In-stock products only
+                </label>
+              </fieldset>
+
+              <fieldset className="border-t border-slate-200 py-5">
+                <legend className="mb-3 font-bold text-slate-900">Starting price (excl. VAT)</legend>
+                <div className="grid grid-cols-2 gap-3">
+                  <label className="text-xs font-medium text-slate-600">
+                    Minimum £
+                    <input type="number" name="minPrice" min="0" step="0.01"
+                      defaultValue={extras.minPrice ?? ''} placeholder="0"
+                      className="mt-1 w-full rounded-lg border border-slate-300 p-2 text-sm" />
+                  </label>
+                  <label className="text-xs font-medium text-slate-600">
+                    Maximum £
+                    <input type="number" name="maxPrice" min="0" step="0.01"
+                      defaultValue={extras.maxPrice ?? ''} placeholder="Any"
+                      className="mt-1 w-full rounded-lg border border-slate-300 p-2 text-sm" />
+                  </label>
+                </div>
+              </fieldset>
+              <button type="submit"
+                className="w-full rounded-lg bg-teal-700 px-4 py-3 text-sm font-bold text-white hover:bg-teal-800">
+                Apply filters
+              </button>
+              <Link href={base} className="mt-4 block text-center text-sm font-semibold text-teal-800 underline">
+                Clear all filters
               </Link>
-            </h2>
-            <p className="mt-2 text-sm text-slate-600">
-              {product.attribute} · {product.variants.length} variants
-            </p>
-            <p className="mt-2 text-xs text-slate-500">
-              {product.variants.map((variant) => variant.sku).join(' · ')}
-            </p>
-            <div className="mt-5 flex items-center justify-between gap-2">
-              <span className="font-semibold">
-                From {money(Math.min(
-                  ...product.variants.map((variant) => variant.offers[site]!.price),
+            </form>
+          </details>
+        </aside>
+
+        <section aria-label="Product results" className="min-w-0">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-5 py-4">
+            <div>
+              <p className="font-bold text-slate-900">
+                {result.total} {result.total === 1 ? 'product' : 'products'} found
+              </p>
+              <p className="text-xs text-slate-500">
+                Showing {start}–{end} · Small example dataset, not a scale benchmark
+              </p>
+            </div>
+            <form action={base} className="flex flex-wrap items-center gap-2">
+              {q && <input type="hidden" name="q" value={q} />}
+              {category && <input type="hidden" name="category" value={category} />}
+              {supplier && <input type="hidden" name="supplier" value={supplier} />}
+              {attribute && <input type="hidden" name="attribute" value={attribute} />}
+              {extras.inStockOnly && <input type="hidden" name="stock" value="in" />}
+              {extras.minPrice !== undefined && <input type="hidden" name="minPrice" value={extras.minPrice} />}
+              {extras.maxPrice !== undefined && <input type="hidden" name="maxPrice" value={extras.maxPrice} />}
+              <label htmlFor="catalogue-sort" className="text-sm text-slate-600">Sort by</label>
+              <select id="catalogue-sort" name="sort" defaultValue={sort}
+                className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
+                {Object.entries(sortNames).map(([value, label]) => (
+                  <option key={value} value={value}>{label}</option>
                 ))}
-              </span>
-              <Link
-                className="rounded border border-teal-700 px-3 py-2 text-sm font-semibold text-teal-800"
-                href={`${base}/${product.id}`}
-              >
-                View product
+              </select>
+              <button type="submit"
+                className="rounded-lg border border-teal-700 px-3 py-2 text-sm font-semibold text-teal-800 hover:bg-teal-50">
+                Sort
+              </button>
+            </form>
+          </div>
+
+          {activeFilters.length > 0 && (
+            <div className="mb-4 flex flex-wrap items-center gap-2 text-xs">
+              <span className="font-semibold text-slate-600">Active filters:</span>
+              {activeFilters.map((label) => (
+                <span key={label} className="rounded-full border border-teal-200 bg-teal-50 px-3 py-1.5 font-medium text-teal-900">
+                  {label}
+                </span>
+              ))}
+              <Link className="ml-1 font-semibold text-teal-800 underline" href={base}>Clear all</Link>
+            </div>
+          )}
+
+          {result.total === 0 ? (
+            <div className="rounded-2xl border border-slate-200 bg-white px-6 py-16 text-center">
+              <p className="text-4xl" aria-hidden="true">⌕</p>
+              <h2 className="mt-3 text-xl font-bold">No matching products</h2>
+              <p className="mt-2 text-slate-600">Try broadening the price range or clearing a filter.</p>
+              <Link href={base} className="mt-5 inline-block rounded bg-teal-700 px-5 py-3 text-sm font-semibold text-white">
+                View all products
               </Link>
             </div>
-          </article>
-        ))}
+          ) : (
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              {result.items.map((product) => {
+                const price = startingPrice(site, product);
+                const inStock = product.variants.some((variant) => variant.offers[site]!.stock > 0);
+                const href = base + '/' + product.id;
+                return (
+                  <article key={product.id}
+                    className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md">
+                    <Link href={href}
+                      className="relative flex h-44 items-center justify-center bg-gradient-to-br from-slate-100 via-slate-50 to-teal-50"
+                      aria-label={'View ' + product.name}>
+                      <span aria-hidden="true" className="text-6xl drop-shadow-sm">
+                        {categorySymbols[product.category] ?? '🧫'}
+                      </span>
+                      <span className="absolute bottom-3 left-3 rounded-md bg-white/90 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-500">
+                        Illustrative artwork
+                      </span>
+                    </Link>
+                    <div className="flex flex-1 flex-col p-5">
+                      <p className="text-xs font-bold uppercase tracking-wide text-teal-700">
+                        {product.category}
+                      </p>
+                      <h2 className="mt-2 text-lg font-bold leading-snug text-slate-900 group-hover:text-teal-800">
+                        <Link href={href}>{product.name}</Link>
+                      </h2>
+                      <p className="mt-2 text-xs text-slate-500">{product.supplier}</p>
+                      <p className="mt-3 text-sm text-slate-600">
+                        {product.attribute} · {product.variants.length} pack sizes
+                      </p>
+                      <p className="mt-2 font-mono text-xs text-slate-500">
+                        Ref: {product.variants[0]?.sku}
+                      </p>
+                      <div className="mt-auto pt-5">
+                        <p className={'mb-2 text-xs font-bold ' + (inStock ? 'text-emerald-700' : 'text-amber-700')}>
+                          {inStock ? '● Available to order' : '○ Currently out of stock'}
+                        </p>
+                        <div className="flex flex-wrap items-end justify-between gap-2">
+                          <div>
+                            <p className="text-xs text-slate-500">From, excl. VAT</p>
+                            <p className="text-xl font-extrabold tracking-tight text-slate-950">{money(price)}</p>
+                          </div>
+                          <Link href={href}
+                            className="rounded-lg bg-teal-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-800">
+                            View options
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+
+          {result.pages > 1 && (
+            <nav aria-label="Catalogue pagination" className="mt-7 flex flex-wrap items-center justify-center gap-2">
+              {result.page > 1 && (
+                <Link className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold hover:border-teal-700"
+                  href={pageHref(result.page - 1)}>Previous</Link>
+              )}
+              {pageNumbers.map((number) => (
+                <Link key={number} href={pageHref(number)} aria-current={number === result.page ? 'page' : undefined}
+                  className={'rounded-lg border px-4 py-2 text-sm font-semibold ' + (
+                    number === result.page
+                      ? 'border-teal-700 bg-teal-700 text-white'
+                      : 'border-slate-300 bg-white text-slate-700 hover:border-teal-700'
+                  )}>
+                  {number}
+                </Link>
+              ))}
+              {result.page < result.pages && (
+                <Link className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold hover:border-teal-700"
+                  href={pageHref(result.page + 1)}>Next</Link>
+              )}
+            </nav>
+          )}
+          <p className="mt-6 text-center text-xs text-slate-500">
+            Filters and supplier names are mocked. Production would run faceted queries against a real search index.
+          </p>
+        </section>
       </div>
-
-      {!result.total && (
-        <p className="rounded bg-white p-6">
-          No matching products. Try clearing filters or searching a different catalogue number.
-        </p>
-      )}
-
-      {result.pages > 1 && (
-        <nav aria-label="Pagination" className="mt-7 flex items-center gap-4">
-          {result.page > 1 && (
-            <Link className="underline" href={pageHref(result.page - 1)}>Previous</Link>
-          )}
-          <span>Page {result.page} of {result.pages}</span>
-          {result.page < result.pages && (
-            <Link className="underline" href={pageHref(result.page + 1)}>Next</Link>
-          )}
-        </nav>
-      )}
     </>
   );
 }
