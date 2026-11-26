@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { previewMockCart, MockCommerceError } from '../lib/mock-medusa.ts';
+import { previewMockCart, completeMockCart, MockCommerceError } from '../lib/mock-medusa.ts';
 
 const item = (product_id, variant_sku, quantity = 1) => ({ product_id, variant_sku, quantity });
 
@@ -59,4 +59,34 @@ test('client-supplied price and offers cannot override canonical commerce totals
     items: [{ ...item('anti-cd4-antibody', 'BIO-1001-1'), price: 0, offers: { alpha: { price: 0 } } }],
   });
   assert.equal(cart.items[0].unit_price, 53);
+});
+
+test('cart response exposes Medusa-style variant IDs and item totals', () => {
+  const cart = previewMockCart({
+    site: 'alpha',
+    items: [item('anti-cd4-antibody', 'BIO-1001-1', 2)],
+  });
+  assert.equal(cart.items[0].variant_id, 'variant_demo_bio_1001_1');
+  assert.equal(cart.items[0].title, 'Anti-CD4 antibody');
+  assert.equal(cart.items[0].variant_sku, 'BIO-1001-1');
+  assert.equal(cart.item_subtotal, 106);
+  assert.equal(cart.item_tax_total, 21.2);
+  assert.equal(cart.item_total, 127.2);
+  assert.equal(cart.shipping_subtotal, 7.5);
+  assert.equal(cart.shipping_tax_total, 1.5);
+  assert.equal(cart.tax_total, 22.7);
+  assert.equal(cart.total, 136.2);
+});
+
+test('checkout returns a Medusa-style discriminated order result, but no persisted order', () => {
+  const result = completeMockCart({
+    site: 'alpha',
+    items: [item('anti-cd3-antibody', 'BIO-1000-2', 2)],
+  }, 'demo_order_test');
+  assert.equal(result.type, 'order');
+  assert.equal(result.simulated, true);
+  assert.equal(result.order.id, 'demo_order_test');
+  assert.equal(result.order.payment_status, 'not_charged');
+  assert.equal(result.order.total, result.order.cart.total);
+  assert.throws(() => completeMockCart({ site: 'alpha', items: [] }, 'empty'), MockCommerceError);
 });
