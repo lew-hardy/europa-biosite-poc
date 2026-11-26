@@ -15,7 +15,7 @@ export default async function SiteLayout({
   return (
     <>
       <header className="bg-slate-900 text-white">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-5">
+        <div className="flex w-full flex-wrap items-center justify-between gap-4 px-4 py-5 sm:px-6 lg:px-8 2xl:px-10">
           <Link className="text-xl font-bold" href={'/' + site}>
             {sites[site]}
           </Link>
@@ -26,8 +26,8 @@ export default async function SiteLayout({
           </nav>
         </div>
       </header>
-      <main className="mx-auto max-w-6xl px-6 py-10">{children}</main>
-      <footer className="mx-auto max-w-6xl px-6 py-8 text-sm text-slate-500">
+      <main className="w-full min-w-0 px-4 py-8 sm:px-6 lg:px-8 lg:py-10 2xl:px-10">{children}</main>
+      <footer className="w-full px-4 py-8 text-sm text-slate-500 sm:px-6 lg:px-8 2xl:px-10">
         Interview proof of concept · Synthetic data · No live orders or payments
       </footer>
     </>
