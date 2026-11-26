@@ -116,7 +116,10 @@ export function previewMockCart(payload: unknown): MockCart {
       // An illustrative Medusa-style ID; a real Medusa ID is not the SKU.
       variant_id: 'variant_demo_' + variant.sku.toLowerCase().replace(/[^a-z0-9]+/g, '_'),
       variant_sku: variant.sku,
-      variant_title: variant.size,
+      // Preserve all selected option dimensions in the simulated basket.
+      variant_title: variant.options
+        ? Object.values(variant.options).join(' · ')
+        : variant.size,
       quantity: item.quantity,
       available_stock: offer.stock,
       unit_price: offer.price,
