@@ -1,8 +1,11 @@
 import { cache } from 'react';
-import { headers } from 'next/headers';
+import {
+  getProduct as getMockProduct,
+  search as searchMockProducts,
+} from './catalog';
 import type { Product, Site } from './catalog';
 
-export type ProductSearchResults = ReturnType<typeof import('./catalog').search>;
+export type ProductSearchResults = ReturnType<typeof searchMockProducts>;
 export type ProductSearchOptions = {
   q?: string;
   category?: string;
@@ -10,23 +13,14 @@ export type ProductSearchOptions = {
   page?: number;
 };
 
-// Server-side API client. All storefront pages use this boundary, not the mock catalogue.
-async function apiOrigin(): Promise<string> {
-  if (process.env.MOCK_API_ORIGIN) {
-    return new URL(process.env.MOCK_API_ORIGIN).origin;
-  }
-  const requestHeaders = await headers();
-  const host = requestHeaders.get('x-forwarded-host') ?? requestHeaders.get('host');
-  if (!host) throw new Error('Cannot determine the mock API host.');
-  const forwarded = requestHeaders.get('x-forwarded-proto');
-  const protocol = forwarded === 'http' || forwarded === 'https'
-    ? forwarded
-    : process.env.VERCEL ? 'https' : 'http';
-  return `${protocol}://${host}`;
-}
-
-async function apiUrl(path: string, params: URLSearchParams): Promise<URL> {
-  const url = new URL(path, await apiOrigin());
+// Swappable server-side product data adapter.
+// Without an upstream URL it uses the mock source shared by /api/products.
+// This avoids calling our own Route Handler from a Server Component.
+function upstreamEndpoint(path: string, params: URLSearchParams): URL | undefined {
+  const base = process.env.UPSTREAM_PRODUCT_API_URL;
+  if (!base) return undefined;
+  // Example: UPSTREAM_PRODUCT_API_URL=https://example.com/api
+  const url = new URL(path, `${base.replace(/\/+$/, '')}/`);
   url.search = params.toString();
   return url;
 }
@@ -35,20 +29,25 @@ export async function listProducts(
   site: Site,
   options: ProductSearchOptions = {},
 ): Promise<ProductSearchResults> {
-  const url = await apiUrl('/api/products', new URLSearchParams({
-    site,
-    q: options.q ?? '',
-    category: options.category ?? '',
-    attribute: options.attribute ?? '',
-    page: String(options.page ?? 1),
+  const q = options.q ?? '';
+  const category = options.category ?? '';
+  const attribute = options.attribute ?? '';
+  const page = options.page ?? 1;
+  const url = upstreamEndpoint('products', new URLSearchParams({
+    site, q, category, attribute, page: String(page),
   }));
+
+  if (!url) return searchMockProducts(site, q, category, attribute, page);
+
   const response = await fetch(url, { cache: 'no-store' });
   if (!response.ok) throw new Error(`Product API returned ${response.status} while searching.`);
   return (await response.json()) as ProductSearchResults;
 }
 
 export const loadProduct = cache(async (site: Site, id: string): Promise<Product | undefined> => {
-  const url = await apiUrl(`/api/products/${encodeURIComponent(id)}`, new URLSearchParams({ site }));
+  const url = upstreamEndpoint(`products/${encodeURIComponent(id)}`, new URLSearchParams({ site }));
+  if (!url) return getMockProduct(site, id);
+
   const response = await fetch(url, { cache: 'no-store' });
   if (response.status === 404) return undefined;
   if (!response.ok) throw new Error(`Product API returned ${response.status} for ${id}.`);
