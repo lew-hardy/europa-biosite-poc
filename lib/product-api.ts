@@ -4,6 +4,7 @@ import {
   search as searchMockProducts,
 } from './catalog';
 import type { Product, Site } from './catalog';
+import { mockElasticsearchSearch } from './mock-elasticsearch';
 
 export type ProductSearchResults = ReturnType<typeof searchMockProducts>;
 export type ProductSearchOptions = {
@@ -37,7 +38,25 @@ export async function listProducts(
     site, q, category, attribute, page: String(page),
   }));
 
-  if (!url) return searchMockProducts(site, q, category, attribute, page);
+  if (!url) {
+    // Search returns document IDs/facets, not the canonical product records.
+    const found = mockElasticsearchSearch(site, q, category, attribute, page);
+    const items = found.hits.hits
+      .map((hit) => getMockProduct(site, hit._id))
+      .filter((product): product is Product => product !== undefined);
+    return {
+      items,
+      total: found.hits.total.value,
+      pages: found.pagination.pages,
+      page: found.pagination.page,
+      categories: found.aggregations.categories.buckets.map(
+        ({ key, doc_count }): [string, number] => [key, doc_count],
+      ),
+      attributes: found.aggregations.attributes.buckets.map(
+        ({ key, doc_count }): [string, number] => [key, doc_count],
+      ),
+    };
+  }
 
   const response = await fetch(url, { cache: 'no-store' });
   if (!response.ok) throw new Error(`Product API returned ${response.status} while searching.`);
