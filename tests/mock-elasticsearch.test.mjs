@@ -15,7 +15,7 @@ test('search hits are Elasticsearch-shaped and grouped by product', () => {
 
 test('category, supplier and technical facets include counts', () => {
   const results = mockElasticsearchSearch('alpha', '', '', '', 1);
-  assert.equal(results.hits.hits.length, 6);
+  assert.equal(results.hits.hits.length, 8);
   assert.ok(results.pagination.pages > 1);
   assert.ok(results.aggregations.categories.buckets.some((bucket) =>
     bucket.key === 'Antibodies' && bucket.doc_count > 0));

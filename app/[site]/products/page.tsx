@@ -146,7 +146,7 @@ export default async function Listing({
         </aside>
       )}
 
-      <div className="grid items-start gap-7 lg:grid-cols-[265px_minmax(0,1fr)]">
+      <div className="grid items-start gap-6 lg:grid-cols-[265px_minmax(0,1fr)] 2xl:grid-cols-[290px_minmax(0,1fr)]">
         <aside className="rounded-2xl border border-slate-200 bg-white shadow-sm">
           <details open className="group">
             <summary className="cursor-pointer list-none border-b border-slate-200 px-5 py-4 text-lg font-bold text-slate-950">
@@ -261,7 +261,7 @@ export default async function Listing({
               </Link>
             </div>
           ) : (
-            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 min-[1900px]:grid-cols-5">
               {result.items.map((product) => {
                 const price = startingPrice(site, product);
                 const inStock = product.variants.some((variant) => variant.offers[site]!.stock > 0);

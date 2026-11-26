@@ -21,8 +21,8 @@ test('facets and pagination', () => {
   assert.equal(search('alpha', '', 'Antibodies', 'Rabbit', 1).total, 2);
   const a = search('alpha', '', '', '', 1);
   const b = search('alpha', '', '', '', 2);
-  assert.equal(a.items.length, 6);
-  assert.equal(a.pageSize, 6);
+  assert.equal(a.items.length, 8);
+  assert.equal(a.pageSize, 8);
   assert.ok(b.items.every((product) => !a.items.some((previous) => previous.id === product.id)));
   assert.ok(a.suppliers.length >= 3);
 });
