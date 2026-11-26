@@ -4,7 +4,13 @@ export const sites = { alpha: 'Alpha Bioscience', beta: 'Beta Research' } as con
 export type Site = keyof typeof sites;
 export function isSite(value: string): value is Site { return Object.hasOwn(sites, value); }
 export type Offer = { price: number; stock: number };
-export type Variant = { sku: string; size: string; offers: Partial<Record<Site, Offer>> };
+// Simple products use `size`; products with multiple selectable dimensions can add `options`.
+export type Variant = {
+  sku: string;
+  size: string;
+  options?: Record<string, string>;
+  offers: Partial<Record<Site, Offer>>;
+};
 export type Product = {
   id: string;
   name: string;
@@ -12,6 +18,7 @@ export type Product = {
   attribute: string;
   supplier: string;
   description: string;
+  images?: string[];
   variants: Variant[];
 };
 export type SortOption = 'relevance' | 'name' | 'price-low' | 'price-high';
