@@ -84,3 +84,11 @@ Try `/api/search?site=alpha&category=Antibodies&supplier=Northstar%20Bio&stock=i
 ### Wide-screen layout
 
 The shared storefront shell now uses the available browser width with responsive horizontal gutters instead of a fixed 1152px container. On the catalogue the filter sidebar remains at a readable width, while the product grid increases from two columns on small screens to three, four and up to five columns on extra-wide displays. The mock returns eight products per page so wider screens can show multiple rows while preserving pagination in the small sample. This is a presentation change, not a performance benchmark; a real search backend would still deliver bounded result pages.
+
+## Interview-ready API contracts (selected fields, not full replicas)
+
+The Payload fixtures now include illustrative `createdAt` and `updatedAt` values, and `/api/cms/*` includes the common Payload collection pagination keys (`docs`, `totalDocs`, `limit`, `page`, `pagingCounter`, `prevPage`, `nextPage`, etc.). See [Payload's pagination documentation](https://payloadcms.com/docs/queries/pagination).
+
+The Medusa mock now includes familiar `variant_id`, `item_subtotal`, `item_total`, `shipping_total`, `tax_total` and `total` fields. Simulated checkout adds a `type: "order"` discriminator. **It is still a custom, stateless demo contract**: real Medusa uses persisted cart IDs and a multi-step Store API checkout, and real Medusa variant IDs must be mapped from central SKUs. See [Medusa's cart-item guide](https://docs.medusajs.com/resources/storefront-development/cart/manage-items) and [checkout completion guide](https://docs.medusajs.com/resources/storefront-development/checkout/complete-cart).
+
+For a one-minute explanation, live demo sequence, real-service migration notes and likely interview questions, see **[Interview walkthrough](docs/interview-walkthrough.md)**.
