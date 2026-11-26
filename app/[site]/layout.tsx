@@ -28,7 +28,7 @@ export default async function SiteLayout({
       </header>
       <main className="w-full min-w-0 px-4 py-8 sm:px-6 lg:px-8 lg:py-10 2xl:px-10">{children}</main>
       <footer className="w-full px-4 py-8 text-sm text-slate-500 sm:px-6 lg:px-8 2xl:px-10">
-        Interview proof of concept · Synthetic data · No live orders or payments
+        Technical proof of concept · Synthetic data · No live orders or payments
       </footer>
     </>
   );
