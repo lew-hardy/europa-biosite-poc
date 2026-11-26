@@ -18,6 +18,9 @@
             "price": 52,
             "stock": 0
           }
+        },
+        "options": {
+          "Conjugation": "Unconjugated"
         }
       },
       {
@@ -32,10 +35,91 @@
             "price": 82,
             "stock": 8
           }
+        },
+        "options": {
+          "Conjugation": "Unconjugated"
+        }
+      },
+      {
+        "sku": "BIO-1000-3",
+        "size": "Small",
+        "options": {
+          "Conjugation": "FITC"
+        },
+        "offers": {
+          "alpha": {
+            "price": 68,
+            "stock": 9
+          },
+          "beta": {
+            "price": 75,
+            "stock": 6
+          }
+        }
+      },
+      {
+        "sku": "BIO-1000-4",
+        "size": "Large",
+        "options": {
+          "Conjugation": "FITC"
+        },
+        "offers": {
+          "alpha": {
+            "price": 97,
+            "stock": 7
+          },
+          "beta": {
+            "price": 104,
+            "stock": 4
+          }
+        }
+      },
+      {
+        "sku": "BIO-1000-5",
+        "size": "Small",
+        "options": {
+          "Conjugation": "PE"
+        },
+        "offers": {
+          "alpha": {
+            "price": 70,
+            "stock": 5
+          },
+          "beta": {
+            "price": 77,
+            "stock": 0
+          }
+        }
+      },
+      {
+        "sku": "BIO-1000-6",
+        "size": "Large",
+        "options": {
+          "Conjugation": "PE"
+        },
+        "offers": {
+          "alpha": {
+            "price": 99,
+            "stock": 0
+          },
+          "beta": {
+            "price": 106,
+            "stock": 3
+          }
         }
       }
     ],
-    "supplier": "Northstar Bio"
+    "supplier": "Northstar Bio",
+    "images": [
+      {
+        "src": "/mock-products/antibody.svg",
+        "alt": "Illustration of a research antibody vial"
+      },
+      {
+        "src": "/mock-products/antibody-detail.svg",
+        "alt": "Illustration of two research antibody vials"
+      }
+    ]
   },
   {
     "id": "anti-cd4-antibody",
@@ -73,7 +157,17 @@
         }
       }
     ],
-    "supplier": "HelixLab Research"
+    "supplier": "HelixLab Research",
+    "images": [
+      {
+        "src": "/mock-products/antibody.svg",
+        "alt": "Illustration of a research antibody vial"
+      },
+      {
+        "src": "/mock-products/antibody-detail.svg",
+        "alt": "Illustration of two research antibody vials"
+      }
+    ]
   },
   {
     "id": "anti-gapdh-antibody",
@@ -111,7 +205,17 @@
         }
       }
     ],
-    "supplier": "CellAxis Scientific"
+    "supplier": "CellAxis Scientific",
+    "images": [
+      {
+        "src": "/mock-products/antibody.svg",
+        "alt": "Illustration of a research antibody vial"
+      },
+      {
+        "src": "/mock-products/antibody-detail.svg",
+        "alt": "Illustration of two research antibody vials"
+      }
+    ]
   },
   {
     "id": "anti-cd8-antibody",
@@ -141,7 +245,17 @@
         }
       }
     ],
-    "supplier": "Meridian Life Sciences"
+    "supplier": "Meridian Life Sciences",
+    "images": [
+      {
+        "src": "/mock-products/antibody.svg",
+        "alt": "Illustration of a research antibody vial"
+      },
+      {
+        "src": "/mock-products/antibody-detail.svg",
+        "alt": "Illustration of two research antibody vials"
+      }
+    ]
   },
   {
     "id": "il-6-elisa-kit",
@@ -171,7 +285,17 @@
         }
       }
     ],
-    "supplier": "Northstar Bio"
+    "supplier": "Northstar Bio",
+    "images": [
+      {
+        "src": "/mock-products/assay-kit.svg",
+        "alt": "Illustration of a laboratory assay kit and microplate"
+      },
+      {
+        "src": "/mock-products/assay-kit-detail.svg",
+        "alt": "Illustration of a laboratory microplate"
+      }
+    ]
   },
   {
     "id": "tnf-alpha-elisa-kit",
@@ -192,6 +316,9 @@
             "price": 92,
             "stock": 13
           }
+        },
+        "options": {
+          "Format": "Standard"
         }
       },
       {
@@ -206,10 +333,57 @@
             "price": 122,
             "stock": 0
           }
+        },
+        "options": {
+          "Format": "Standard"
+        }
+      },
+      {
+        "sku": "BIO-1005-3",
+        "size": "Small",
+        "options": {
+          "Format": "High sensitivity"
+        },
+        "offers": {
+          "alpha": {
+            "price": 125,
+            "stock": 8
+          },
+          "beta": {
+            "price": 132,
+            "stock": 5
+          }
+        }
+      },
+      {
+        "sku": "BIO-1005-4",
+        "size": "Large",
+        "options": {
+          "Format": "High sensitivity"
+        },
+        "offers": {
+          "alpha": {
+            "price": 155,
+            "stock": 4
+          },
+          "beta": {
+            "price": 162,
+            "stock": 3
+          }
         }
       }
     ],
-    "supplier": "HelixLab Research"
+    "supplier": "HelixLab Research",
+    "images": [
+      {
+        "src": "/mock-products/assay-kit.svg",
+        "alt": "Illustration of a laboratory assay kit and microplate"
+      },
+      {
+        "src": "/mock-products/assay-kit-detail.svg",
+        "alt": "Illustration of a laboratory microplate"
+      }
+    ]
   },
   {
     "id": "il-10-elisa-kit",
@@ -247,7 +421,17 @@
         }
       }
     ],
-    "supplier": "CellAxis Scientific"
+    "supplier": "CellAxis Scientific",
+    "images": [
+      {
+        "src": "/mock-products/assay-kit.svg",
+        "alt": "Illustration of a laboratory assay kit and microplate"
+      },
+      {
+        "src": "/mock-products/assay-kit-detail.svg",
+        "alt": "Illustration of a laboratory microplate"
+      }
+    ]
   },
   {
     "id": "atp-assay-kit",
@@ -277,7 +461,17 @@
         }
       }
     ],
-    "supplier": "Meridian Life Sciences"
+    "supplier": "Meridian Life Sciences",
+    "images": [
+      {
+        "src": "/mock-products/assay-kit.svg",
+        "alt": "Illustration of a laboratory assay kit and microplate"
+      },
+      {
+        "src": "/mock-products/assay-kit-detail.svg",
+        "alt": "Illustration of a laboratory microplate"
+      }
+    ]
   },
   {
     "id": "recombinant-il-2",
@@ -315,7 +509,17 @@
         }
       }
     ],
-    "supplier": "Northstar Bio"
+    "supplier": "Northstar Bio",
+    "images": [
+      {
+        "src": "/mock-products/protein.svg",
+        "alt": "Illustration of a recombinant protein vial"
+      },
+      {
+        "src": "/mock-products/protein-detail.svg",
+        "alt": "Illustration of two recombinant protein vials"
+      }
+    ]
   },
   {
     "id": "recombinant-egf",
@@ -345,7 +549,17 @@
         }
       }
     ],
-    "supplier": "HelixLab Research"
+    "supplier": "HelixLab Research",
+    "images": [
+      {
+        "src": "/mock-products/protein.svg",
+        "alt": "Illustration of a recombinant protein vial"
+      },
+      {
+        "src": "/mock-products/protein-detail.svg",
+        "alt": "Illustration of two recombinant protein vials"
+      }
+    ]
   },
   {
     "id": "recombinant-fgf2",
@@ -383,7 +597,17 @@
         }
       }
     ],
-    "supplier": "CellAxis Scientific"
+    "supplier": "CellAxis Scientific",
+    "images": [
+      {
+        "src": "/mock-products/protein.svg",
+        "alt": "Illustration of a recombinant protein vial"
+      },
+      {
+        "src": "/mock-products/protein-detail.svg",
+        "alt": "Illustration of two recombinant protein vials"
+      }
+    ]
   },
   {
     "id": "recombinant-insulin",
@@ -413,6 +637,16 @@
         }
       }
     ],
-    "supplier": "Meridian Life Sciences"
+    "supplier": "Meridian Life Sciences",
+    "images": [
+      {
+        "src": "/mock-products/protein.svg",
+        "alt": "Illustration of a recombinant protein vial"
+      },
+      {
+        "src": "/mock-products/protein-detail.svg",
+        "alt": "Illustration of two recombinant protein vials"
+      }
+    ]
   }
 ]
