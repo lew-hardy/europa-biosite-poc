@@ -69,7 +69,7 @@ The mock Medusa module is **inspired by** Medusa's concepts of carts, line items
 
 The product listing at `/alpha/products` and `/beta/products` now has a mobile-friendly filter panel and a shopping-style product grid. The controls are **functional on the 12-product synthetic dataset**, using URL parameters and the existing mock search adapter:
 
-- Category, technical attribute and **supplier** facet counts, with six products per page.
+- Category, technical attribute and **supplier** facet counts, with eight products per page.
 - Minimum and maximum **starting price** (GBP, excluding VAT), and in-stock-only results.
 - Sort by relevance, product name, cheapest first or most expensive first.
 - Bounded numbered pagination that preserves selected filters.
@@ -80,3 +80,7 @@ A few **fictional suppliers** were added to `data/mock-products.json`; they are 
 Try `/api/search?site=alpha&category=Antibodies&supplier=Northstar%20Bio&stock=in&sort=price-low` or `/api/products?site=alpha&minPrice=50&maxPrice=100`.
 
 **At production scale:** these requests would need indexed facet fields, supplier eligibility, category-specific attribute schemas, multi-select filter semantics where appropriate, performant price/stock projections, deep pagination strategy and measured latency. This UI does not prove performance with 15 million products; its purpose is to demonstrate usable faceted discovery and clear replacement boundaries.
+
+### Wide-screen layout
+
+The shared storefront shell now uses the available browser width with responsive horizontal gutters instead of a fixed 1152px container. On the catalogue the filter sidebar remains at a readable width, while the product grid increases from two columns on small screens to three, four and up to five columns on extra-wide displays. The mock returns eight products per page so wider screens can show multiple rows while preserving pagination in the small sample. This is a presentation change, not a performance benchmark; a real search backend would still deliver bounded result pages.
