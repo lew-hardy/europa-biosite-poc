@@ -49,8 +49,9 @@ export class MockCommerceError extends Error {
     this.name = 'MockCommerceError';
   }
 }
-const pounds = (pence: number) => pence / 100;
-const pence = (poundsValue: number) => Math.round(poundsValue * 100);
+// Both GBP and EUR use two decimal minor units.
+const major = (minor: number) => minor / 100;
+const minor = (amount: number) => Math.round(amount * 100);
 
 export function parseCartRequest(payload: unknown): CartRequest {
   if (!payload || typeof payload !== 'object') {
@@ -123,33 +124,33 @@ export function previewMockCart(payload: unknown): MockCart {
       quantity: item.quantity,
       available_stock: offer.stock,
       unit_price: offer.price,
-      subtotal: pounds(pence(offer.price) * item.quantity),
-      tax_total: pounds(Math.round(pence(offer.price) * item.quantity * mockConfig.tax_rate_percent / 100)),
-      total: pounds(pence(offer.price) * item.quantity
-        + Math.round(pence(offer.price) * item.quantity * mockConfig.tax_rate_percent / 100)),
+      subtotal: major(minor(offer.price) * item.quantity),
+      tax_total: major(Math.round(minor(offer.price) * item.quantity * mockConfig.tax_rate_percent / 100)),
+      total: major(minor(offer.price) * item.quantity
+        + Math.round(minor(offer.price) * item.quantity * mockConfig.tax_rate_percent / 100)),
     };
   });
-  const subtotalMinor = lines.reduce((sum, line) => sum + pence(line.subtotal), 0);
-  const shippingMinor = lines.length && subtotalMinor < pence(config.free_shipping_from)
-    ? pence(config.shipping_price) : 0;
-  const itemTaxMinor = lines.reduce((sum, line) => sum + pence(line.tax_total), 0);
+  const subtotalMinor = lines.reduce((sum, line) => sum + minor(line.subtotal), 0);
+  const shippingMinor = lines.length && subtotalMinor < minor(config.free_shipping_from)
+    ? minor(config.shipping_price) : 0;
+  const itemTaxMinor = lines.reduce((sum, line) => sum + minor(line.tax_total), 0);
   const shippingTaxMinor = Math.round(shippingMinor * mockConfig.tax_rate_percent / 100);
   const taxMinor = itemTaxMinor + shippingTaxMinor;
   return {
     id: 'cart_demo_' + site,
     site,
-    currency_code: mockConfig.currency_code,
+    currency_code: config.currency_code,
     region_id: config.region_id,
     items: lines,
-    item_subtotal: pounds(subtotalMinor),
-    item_tax_total: pounds(itemTaxMinor),
-    item_total: pounds(subtotalMinor + itemTaxMinor),
-    subtotal: pounds(subtotalMinor),
-    shipping_subtotal: pounds(shippingMinor),
-    shipping_tax_total: pounds(shippingTaxMinor),
-    shipping_total: pounds(shippingMinor),
-    tax_total: pounds(taxMinor),
-    total: pounds(subtotalMinor + shippingMinor + taxMinor),
+    item_subtotal: major(subtotalMinor),
+    item_tax_total: major(itemTaxMinor),
+    item_total: major(subtotalMinor + itemTaxMinor),
+    subtotal: major(subtotalMinor),
+    shipping_subtotal: major(shippingMinor),
+    shipping_tax_total: major(shippingTaxMinor),
+    shipping_total: major(shippingMinor),
+    tax_total: major(taxMinor),
+    total: major(subtotalMinor + shippingMinor + taxMinor),
     tax_rate_percent: mockConfig.tax_rate_percent,
     shipping_method: config.shipping_method,
     payment_method: config.payment_method,
