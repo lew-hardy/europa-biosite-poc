@@ -72,7 +72,7 @@ export function ProductListingSkeleton() {
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 min-[1900px]:grid-cols-5">
             {Array.from({ length: 8 }, (_, i) => (
               <div key={i} className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-                <Placeholder className="h-44 rounded-none" />
+                <Placeholder className="aspect-[4/3] rounded-none" />
                 <div className="p-5">
                   <Placeholder className="h-3 w-24" />
                   <Placeholder className="mt-4 h-6 w-full" />
@@ -96,10 +96,10 @@ export function ProductDetailSkeleton() {
       <Placeholder className="h-5 w-48" />
       <div className="mt-6 grid items-start gap-7 xl:grid-cols-[minmax(0,1.15fr)_minmax(380px,0.85fr)]">
         <div>
-          <Placeholder className="aspect-[5/4] w-full rounded-2xl" />
+          <Placeholder className="aspect-[4/3] max-h-[520px] w-full rounded-2xl" />
           <div className="mt-4 flex gap-3">
             {Array.from({ length: 3 }, (_, i) => (
-              <Placeholder key={i} className="h-24 w-28 rounded-xl" />
+              <Placeholder key={i} className="h-24 w-24 rounded-xl" />
             ))}
           </div>
         </div>
