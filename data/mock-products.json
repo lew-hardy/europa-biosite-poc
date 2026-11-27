@@ -35,7 +35,11 @@
         }
       }
     ],
-    "supplier": "Northstar Bio"
+    "supplier": "Northstar Bio",
+    "images": [
+      "/mock-products/anti-cd3-antibody-ratio.svg",
+      "/mock-products/antibody-side.svg"
+    ]
   },
   {
     "id": "anti-cd4-antibody",
@@ -73,7 +77,11 @@
         }
       }
     ],
-    "supplier": "HelixLab Research"
+    "supplier": "HelixLab Research",
+    "images": [
+      "/mock-products/anti-cd4-antibody-ratio.svg",
+      "/mock-products/antibody-side.svg"
+    ]
   },
   {
     "id": "anti-gapdh-antibody",
@@ -141,7 +149,11 @@
         }
       }
     ],
-    "supplier": "Meridian Life Sciences"
+    "supplier": "Meridian Life Sciences",
+    "images": [
+      "/mock-products/anti-cd8-antibody-ratio.svg",
+      "/mock-products/antibody-side.svg"
+    ]
   },
   {
     "id": "il-6-elisa-kit",
