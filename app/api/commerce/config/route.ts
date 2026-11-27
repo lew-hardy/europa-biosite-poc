@@ -9,7 +9,7 @@ export function GET(request: NextRequest) {
   }
   return NextResponse.json({
     simulated: true,
-    currency_code: config.currency_code,
+    currency_code: config.regions[site].currency_code,
     tax_rate_percent: config.tax_rate_percent,
     region: config.regions[site],
   }, { headers: { 'Cache-Control': 'no-store' } });
