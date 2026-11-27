@@ -92,9 +92,10 @@ export function ProductListingSkeleton() {
 
 export function ProductDetailSkeleton() {
   return (
+    <div className="mx-auto w-full max-w-7xl">
     <SkeletonSurface label="Loading product details">
       <Placeholder className="h-5 w-48" />
-      <div className="mt-6 grid items-start gap-7 xl:grid-cols-[minmax(0,1.15fr)_minmax(380px,0.85fr)]">
+      <div className="mt-6 grid items-start gap-7 lg:grid-cols-2">
         <div>
           <Placeholder className="aspect-[4/3] max-h-[520px] w-full rounded-2xl" />
           <div className="mt-4 flex gap-3">
@@ -125,6 +126,7 @@ export function ProductDetailSkeleton() {
         </div>
       </div>
     </SkeletonSurface>
+    </div>
   );
 }
 
