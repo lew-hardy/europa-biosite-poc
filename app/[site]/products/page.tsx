@@ -1,3 +1,6 @@
+import { Suspense } from 'react';
+import { ProductListingSkeleton } from '../../../components/loading-skeletons';
+import type { Site } from '../../../lib/catalog';
 import ProductImage from '../../../components/product-image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -71,6 +74,39 @@ export default async function Listing({
   const { site } = await params;
   if (!isSite(site)) notFound();
 
+  return (
+    <>
+      <nav aria-label="Breadcrumb" className="mb-5 flex gap-2 text-sm text-slate-500">
+        <Link href={'/' + site} className="hover:text-teal-800 hover:underline">Home</Link>
+        <span aria-hidden="true">/</span>
+        <span className="font-medium text-slate-700">All products</span>
+      </nav>
+      <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal-700">
+            Product discovery
+          </p>
+          <h1 className="mt-2 text-4xl font-bold tracking-tight text-slate-950">
+            Research products
+          </h1>
+          <p className="mt-3 max-w-2xl text-slate-600">
+            Find reagents, antibodies and laboratory essentials. Use the filters to narrow
+            the sample catalogue by category, supplier, technical property, price and availability.
+          </p>
+        </div>
+        <div className="rounded-full border border-teal-200 bg-teal-50 px-4 py-2 text-xs font-semibold text-teal-800">
+          Synthetic catalogue demo
+        </div>
+      </div>
+
+      <Suspense key={JSON.stringify(await searchParams)} fallback={<ProductListingSkeleton />}>
+        <CatalogueResults site={site} searchParams={searchParams} />
+      </Suspense>
+    </>
+  );
+}
+
+async function CatalogueResults({ site, searchParams }: { site: Site; searchParams: Promise<Query> }) {
   // Demo-only: intentionally make the PLP skeleton visible during transitions.
   // Remove this fixed delay before real production use; do not add artificial
   // latency to product APIs or other storefront pages.
@@ -119,29 +155,6 @@ export default async function Listing({
 
   return (
     <>
-      <nav aria-label="Breadcrumb" className="mb-5 flex gap-2 text-sm text-slate-500">
-        <Link href={'/' + site} className="hover:text-teal-800 hover:underline">Home</Link>
-        <span aria-hidden="true">/</span>
-        <span className="font-medium text-slate-700">All products</span>
-      </nav>
-      <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal-700">
-            Product discovery
-          </p>
-          <h1 className="mt-2 text-4xl font-bold tracking-tight text-slate-950">
-            Research products
-          </h1>
-          <p className="mt-3 max-w-2xl text-slate-600">
-            Find reagents, antibodies and laboratory essentials. Use the filters to narrow
-            the sample catalogue by category, supplier, technical property, price and availability.
-          </p>
-        </div>
-        <div className="rounded-full border border-teal-200 bg-teal-50 px-4 py-2 text-xs font-semibold text-teal-800">
-          Synthetic catalogue demo
-        </div>
-      </div>
-
       {editorial && (
         <aside className="mb-7 rounded-2xl border border-teal-100 bg-teal-50 p-5">
           <h2 className="text-xl font-bold text-slate-900">{editorial.title}</h2>
