@@ -1,5 +1,4 @@
 {
-  "currency_code": "gbp",
   "tax_rate_percent": 20,
   "regions": {
     "alpha": {
@@ -7,14 +6,16 @@
       "shipping_method": "Demo standard delivery",
       "shipping_price": 7.5,
       "free_shipping_from": 150,
-      "payment_method": "Simulated payment — no charge"
+      "payment_method": "Simulated payment — no charge",
+      "currency_code": "gbp"
     },
     "beta": {
-      "region_id": "reg_beta_uk",
+      "region_id": "reg_beta_eu",
       "shipping_method": "Demo standard delivery",
-      "shipping_price": 9,
-      "free_shipping_from": 200,
-      "payment_method": "Simulated payment — no charge"
+      "shipping_price": 12,
+      "free_shipping_from": 240,
+      "payment_method": "Simulated payment — no charge",
+      "currency_code": "eur"
     }
   }
 }
