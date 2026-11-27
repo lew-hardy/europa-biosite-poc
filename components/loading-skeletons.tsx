@@ -48,10 +48,7 @@ export function HomepageSkeleton() {
 export function ProductListingSkeleton() {
   return (
     <SkeletonSurface label="Loading product catalogue">
-      <Placeholder className="h-5 w-40" />
-      <Placeholder className="mt-7 h-10 w-72 max-w-full" />
-      <Placeholder className="mt-3 h-5 w-full max-w-xl" />
-      <div className="mt-8 grid items-start gap-6 lg:grid-cols-[265px_minmax(0,1fr)] 2xl:grid-cols-[290px_minmax(0,1fr)]">
+      <div className="grid items-start gap-6 lg:grid-cols-[265px_minmax(0,1fr)] 2xl:grid-cols-[290px_minmax(0,1fr)]">
         <div className="rounded-2xl border border-slate-200 bg-white p-5">
           <Placeholder className="h-7 w-28" />
           <Placeholder className="mt-7 h-10 w-full" />
