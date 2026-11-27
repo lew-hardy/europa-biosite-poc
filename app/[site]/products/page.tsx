@@ -4,7 +4,7 @@ import type { Site } from '../../../lib/catalog';
 import ProductImage from '../../../components/product-image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { isSite, money, parseSearchExtras, startingPrice } from '../../../lib/catalog';
+import { isSite, money, currencySymbol, parseSearchExtras, startingPrice } from '../../../lib/catalog';
 import { getCategoryContent } from '../../../lib/content-api';
 import { listProducts } from '../../../lib/product-api';
 import { productImages } from '../../../lib/product-options';
@@ -149,8 +149,8 @@ async function CatalogueResults({ site, searchParams }: { site: Site; searchPara
     supplier,
     attribute,
     extras.inStockOnly ? 'In stock' : '',
-    extras.minPrice !== undefined ? 'From ' + money(extras.minPrice) : '',
-    extras.maxPrice !== undefined ? 'Up to ' + money(extras.maxPrice) : '',
+    extras.minPrice !== undefined ? 'From ' + money(extras.minPrice, site) : '',
+    extras.maxPrice !== undefined ? 'Up to ' + money(extras.maxPrice, site) : '',
   ].filter(Boolean);
 
   return (
@@ -170,15 +170,7 @@ async function CatalogueResults({ site, searchParams }: { site: Site; searchPara
             </summary>
             <form action={base} className="px-5 pb-5">
               <input type="hidden" name="sort" value={sort} />
-              <div className="py-5">
-                <label htmlFor="catalogue-query" className="mb-2 block text-sm font-bold">
-                  Search catalogue
-                </label>
-                <input id="catalogue-query" type="search" name="q" defaultValue={q}
-                  placeholder="Name or catalogue number"
-                  className="w-full rounded-lg border border-slate-300 bg-white p-3 text-sm" />
-              </div>
-
+              <input type="hidden" name="q" value={q} />
               <FilterChoices name="category" title="Category" current={category}
                 choices={result.categories} allLabel="categories" />
               <FilterChoices name="supplier" title="Supplier" current={supplier}
@@ -199,13 +191,13 @@ async function CatalogueResults({ site, searchParams }: { site: Site; searchPara
                 <legend className="mb-3 font-bold text-slate-900">Starting price (excl. VAT)</legend>
                 <div className="grid grid-cols-2 gap-3">
                   <label className="text-xs font-medium text-slate-600">
-                    Minimum £
+                    Minimum {currencySymbol(site)}
                     <input type="number" name="minPrice" min="0" step="0.01"
                       defaultValue={extras.minPrice ?? ''} placeholder="0"
                       className="mt-1 w-full rounded-lg border border-slate-300 p-2 text-sm" />
                   </label>
                   <label className="text-xs font-medium text-slate-600">
-                    Maximum £
+                    Maximum {currencySymbol(site)}
                     <input type="number" name="maxPrice" min="0" step="0.01"
                       defaultValue={extras.maxPrice ?? ''} placeholder="Any"
                       className="mt-1 w-full rounded-lg border border-slate-300 p-2 text-sm" />
@@ -314,7 +306,7 @@ async function CatalogueResults({ site, searchParams }: { site: Site; searchPara
                         <div className="flex flex-wrap items-end justify-between gap-2">
                           <div>
                             <p className="text-xs text-slate-500">From, excl. VAT</p>
-                            <p className="text-xl font-extrabold tracking-tight text-slate-950">{money(price)}</p>
+                            <p className="text-xl font-extrabold tracking-tight text-slate-950">{money(price, site)}</p>
                           </div>
                           <Link href={href}
                             className="rounded-lg bg-teal-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-800">
