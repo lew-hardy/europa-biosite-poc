@@ -100,7 +100,7 @@ export default function ProductDetail({ product, site }: { product: Product; sit
           {selectedVariant && offer ? (
             <>
               <p className="text-sm text-slate-500">Price, excluding VAT</p>
-              <p className="mt-1 text-3xl font-extrabold tracking-tight text-slate-950">{money(offer.price)}</p>
+              <p className="mt-1 text-3xl font-extrabold tracking-tight text-slate-950">{money(offer.price, site)}</p>
               <p className="mt-3 break-all font-mono text-xs text-slate-600">
                 Catalogue number: {selectedVariant.sku}
               </p>
