@@ -1,7 +1,9 @@
 import mockProducts from '../data/mock-products.json' with { type: 'json' };
 
-export const sites = { alpha: 'Alpha Bioscience', beta: 'Beta Research' } as const;
+export const sites = { alpha: 'Cambridge Bioscience', beta: 'Nordic BioSite' } as const;
 export type Site = keyof typeof sites;
+export const siteCurrencies: Record<Site, 'GBP' | 'EUR'> = { alpha: 'GBP', beta: 'EUR' };
+export const currencySymbol = (site: Site) => site === 'alpha' ? '£' : '€';
 export function isSite(value: string): value is Site { return Object.hasOwn(sites, value); }
 export type Offer = { price: number; stock: number };
 // Simple products use `size`; products with multiple selectable dimensions can add `options`.
@@ -141,5 +143,5 @@ export function search(
   };
 }
 
-export const money = (value: number) =>
-  new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' }).format(value);
+export const money = (value: number, site: Site = 'alpha') =>
+  new Intl.NumberFormat(site === 'beta' ? 'en-IE' : 'en-GB', { style: 'currency', currency: siteCurrencies[site] }).format(value);
