@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import ProductImage from './product-image';
 import Link from 'next/link';
 import { useState } from 'react';
 import type { Product, Site } from '../lib/catalog';
@@ -28,16 +28,8 @@ export default function ProductDetail({ product, site }: { product: Product; sit
   return (
     <article className="mt-6 grid items-start gap-7 xl:grid-cols-[minmax(0,1.15fr)_minmax(380px,0.85fr)]">
       <section aria-label="Product image gallery" className="min-w-0">
-        <div className="relative flex aspect-[5/4] items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
-          <Image
-            src={images[activeImage]}
-            alt={product.name + ', synthetic product illustration ' + (activeImage + 1)}
-            width={900}
-            height={700}
-            priority={activeImage === 0}
-            unoptimized
-            className="h-full w-full object-contain"
-          />
+        <div className="relative flex aspect-[4/3] max-h-[520px] items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
+          <ProductImage src={images[activeImage]} alt={product.name + ', synthetic product illustration ' + (activeImage + 1)} priority={activeImage === 0} sizes="(min-width: 1280px) 55vw, 100vw" />
           <span className="absolute bottom-4 left-4 rounded-md bg-white/95 px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm">
             Illustrative artwork · not a product photograph
           </span>
@@ -51,17 +43,10 @@ export default function ProductDetail({ product, site }: { product: Product; sit
                 aria-label={'Show product illustration ' + (index + 1)}
                 aria-pressed={activeImage === index}
                 onClick={() => setActiveImage(index)}
-                className={'h-24 w-28 overflow-hidden rounded-xl border-2 bg-white p-1 transition-colors ' +
+                className={'relative h-24 w-24 overflow-hidden rounded-xl border-2 bg-white p-1 transition-colors ' +
                   (activeImage === index ? 'border-teal-700' : 'border-slate-200 hover:border-teal-400')}
               >
-                <Image
-                  src={src}
-                  alt=""
-                  width={140}
-                  height={110}
-                  unoptimized
-                  className="h-full w-full object-contain"
-                />
+                <ProductImage src={src} alt="" sizes="96px" />
               </button>
             ))}
           </div>
