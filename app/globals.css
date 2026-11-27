@@ -1,1 +1,11 @@
 @import "tailwindcss";
+
+@layer base {
+  button, [role="button"], input[type="button"], input[type="submit"], input[type="reset"] {
+    @apply cursor-pointer;
+  }
+
+  :disabled, [aria-disabled="true"] {
+    @apply cursor-not-allowed;
+  }
+}
