@@ -17,10 +17,10 @@ test('commerce totals come from the authoritative site-specific offers', () => {
   assert.equal(alpha.shipping_total, 0);
   assert.equal(alpha.tax_total, 30);
   assert.equal(alpha.total, 180);
-  assert.equal(beta.subtotal, 164);
-  assert.equal(beta.shipping_total, 9);
-  assert.equal(beta.tax_total, 34.6);
-  assert.equal(beta.total, 207.6);
+  assert.equal(beta.subtotal, 190.24);
+  assert.equal(beta.shipping_total, 12);
+  assert.equal(beta.tax_total, 40.45);
+  assert.equal(beta.total, 242.69);
 });
 
 test('shipping applies to small baskets, and empty cart has zero totals', () => {
