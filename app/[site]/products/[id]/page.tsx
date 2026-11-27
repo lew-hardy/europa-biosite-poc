@@ -23,7 +23,7 @@ export default async function Detail({ params }: Props) {
   if (!product) notFound();
 
   return (
-    <>
+    <div className="mx-auto w-full max-w-7xl">
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm text-slate-600">
         <Link className="font-semibold text-teal-800 hover:underline" href={'/' + site}>Home</Link>
         <span aria-hidden="true">/</span>
@@ -34,6 +34,6 @@ export default async function Detail({ params }: Props) {
         <span aria-current="page" className="text-slate-700">{product.name}</span>
       </nav>
       <ProductDetail product={product} site={site} />
-    </>
+    </div>
   );
 }
