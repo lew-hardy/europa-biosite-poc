@@ -80,7 +80,7 @@ export default function DemoCart({ site }: { site: Site }) {
         This is a simulated response only. No order was saved and no payment was taken.
       </p>
       <p className="mt-4 break-all font-mono text-sm">{order.id}</p>
-      <p className="mt-2 font-bold">Illustrative total: {money(order.cart.total)}</p>
+      <p className="mt-2 font-bold">Illustrative total: {money(order.cart.total, site)}</p>
       <Link href={'/' + site + '/products'} className="mt-6 inline-block text-teal-800 underline">
         Continue browsing
       </Link>
@@ -128,7 +128,7 @@ export default function DemoCart({ site }: { site: Site }) {
                         className="mt-2 text-xs text-red-700 underline"
                       >Remove</button>
                     </td>
-                    <td className="p-4">{money(line.unit_price)}</td>
+                    <td className="p-4">{money(line.unit_price, site)}</td>
                     <td className="p-4">
                       <div className="flex items-center gap-2">
                         <button
@@ -147,7 +147,7 @@ export default function DemoCart({ site }: { site: Site }) {
                         >+</button>
                       </div>
                     </td>
-                    <td className="p-4 font-semibold">{money(line.subtotal)}</td>
+                    <td className="p-4 font-semibold">{money(line.subtotal, site)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -156,10 +156,10 @@ export default function DemoCart({ site }: { site: Site }) {
           <aside className="h-fit rounded-xl border border-slate-200 bg-white p-6">
             <h2 className="text-xl font-bold">Mock Medusa summary</h2>
             <dl className="mt-4 space-y-2 text-sm">
-              <div className="flex justify-between gap-3"><dt>Subtotal, excl. VAT</dt><dd>{money(cart.subtotal)}</dd></div>
-              <div className="flex justify-between gap-3"><dt>{cart.shipping_method}</dt><dd>{money(cart.shipping_total)}</dd></div>
-              <div className="flex justify-between gap-3"><dt>VAT ({cart.tax_rate_percent}% demo)</dt><dd>{money(cart.tax_total)}</dd></div>
-              <div className="flex justify-between gap-3 border-t pt-3 font-bold"><dt>Illustrative total</dt><dd>{money(cart.total)}</dd></div>
+              <div className="flex justify-between gap-3"><dt>Subtotal, excl. VAT</dt><dd>{money(cart.subtotal, site)}</dd></div>
+              <div className="flex justify-between gap-3"><dt>{cart.shipping_method}</dt><dd>{money(cart.shipping_total, site)}</dd></div>
+              <div className="flex justify-between gap-3"><dt>VAT ({cart.tax_rate_percent}% demo)</dt><dd>{money(cart.tax_total, site)}</dd></div>
+              <div className="flex justify-between gap-3 border-t pt-3 font-bold"><dt>Illustrative total</dt><dd>{money(cart.total, site)}</dd></div>
             </dl>
             <p className="mt-4 text-xs text-slate-500">Payment method: {cart.payment_method}</p>
             <button
