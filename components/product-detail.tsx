@@ -26,10 +26,10 @@ export default function ProductDetail({ product, site }: { product: Product; sit
   const inStock = (offer?.stock ?? 0) > 0;
 
   return (
-    <article className="mt-6 grid items-start gap-7 xl:grid-cols-[minmax(0,1.15fr)_minmax(380px,0.85fr)]">
+    <article className="mt-6 grid items-start gap-7 lg:grid-cols-2">
       <section aria-label="Product image gallery" className="min-w-0">
         <div className="relative flex aspect-[4/3] max-h-[520px] items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
-          <ProductImage src={images[activeImage]} alt={product.name + ', synthetic product illustration ' + (activeImage + 1)} priority={activeImage === 0} sizes="(min-width: 1280px) 55vw, 100vw" />
+          <ProductImage src={images[activeImage]} alt={product.name + ', synthetic product illustration ' + (activeImage + 1)} priority={activeImage === 0} sizes="(min-width: 1280px) 640px, (min-width: 1024px) 50vw, 100vw" />
           <span className="absolute bottom-4 left-4 rounded-md bg-white/95 px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm">
             Illustrative artwork · not a product photograph
           </span>
