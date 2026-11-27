@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { catalogue, getProduct } from '../lib/catalog.ts';
 import {
   findMatchingVariant,
@@ -55,7 +56,8 @@ test('product images resolve to local illustrative assets', () => {
   for (const product of catalogue('alpha')) {
     const paths = productImages(product);
     assert.ok(paths.length);
-    assert.ok(paths.every((path) => /^\/mock-products\/[a-z-]+\.svg$/.test(path)));
+    assert.ok(paths.every((path) => /^\/mock-products\/[a-z0-9-]+\.svg$/.test(path)));
+    for (const path of paths) assert.ok(existsSync(new URL('../public' + path, import.meta.url)), path);
   }
 });
 

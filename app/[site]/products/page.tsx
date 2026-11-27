@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import ProductImage from '../../../components/product-image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { isSite, money, parseSearchExtras, startingPrice } from '../../../lib/catalog';
@@ -273,16 +273,9 @@ export default async function Listing({
                   <article key={product.id}
                     className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md">
                     <Link href={href}
-                      className="relative flex h-44 items-center justify-center bg-gradient-to-br from-slate-100 via-slate-50 to-teal-50"
+                      className="relative flex aspect-[4/3] items-center justify-center bg-gradient-to-br from-slate-100 via-slate-50 to-teal-50"
                       aria-label={'View ' + product.name}>
-                      <Image
-                        src={productImages(product)[0]}
-                        alt={product.name + ' — synthetic illustration'}
-                        width={900}
-                        height={700}
-                        unoptimized
-                        className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.04]"
-                      />
+                      <ProductImage src={productImages(product)[0]} alt={product.name + ' — synthetic illustration'} sizes="(min-width: 1536px) 25vw, (min-width: 640px) 50vw, 100vw" />
                       <span className="absolute bottom-3 left-3 rounded-md bg-white/90 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-500">
                         Illustrative artwork
                       </span>
