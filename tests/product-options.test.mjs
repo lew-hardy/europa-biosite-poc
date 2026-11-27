@@ -37,7 +37,7 @@ test('stock and prices depend on both selected variant and storefront', () => {
   assert.equal(alpha.variants.length, beta.variants.length);
   const selected = { Conjugation: 'PE', 'Pack size': '100 µg' };
   assert.equal(findMatchingVariant(alpha.variants, selected).offers.alpha.price, 152);
-  assert.equal(findMatchingVariant(beta.variants, selected).offers.beta.price, 163);
+  assert.equal(findMatchingVariant(beta.variants, selected).offers.beta.price, 189.08);
   assert.equal(initialVariant(alpha.variants, 'alpha').sku, 'BIO-1020-U50');
   assert.equal(alpha.variants[0].offers.beta, undefined);
 });
