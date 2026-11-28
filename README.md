@@ -89,6 +89,41 @@ Try `/api/search?site=alpha&category=Antibodies&supplier=Northstar%20Bio&stock=i
 
 The shared storefront shell now uses the available browser width with responsive horizontal gutters instead of a fixed 1152px container. On the catalogue the filter sidebar remains at a readable width, while the product grid increases from two columns on small screens to three, four and up to five columns on extra-wide displays. The mock returns eight products per page so wider screens can show multiple rows while preserving pagination in the small sample. This is a presentation change, not a performance benchmark; a real search backend would still deliver bounded result pages.
 
+## Proposed production architecture (not implemented in this demo)
+
+The proposal below separates the **system of record**, **search index**, **content**, and **commerce**. It is a target design for roughly 15 million products, not a claim about the performance of this small mock catalogue.
+
+```mermaid
+flowchart TD
+    A["Supplier feeds (~450 suppliers)"] --> B["Central PIM / product system of record"]
+    B --> C["Validation, normalisation and change events"]
+    C --> D["Durable queue and retry / dead-letter handling"]
+    D --> E["Indexing workers: bulk upsert, versioning and delete"]
+    E --> F[("Elasticsearch: product and facet projections")]
+    B --> G["Product detail API"]
+    H["Subsidiary offers: visibility, currency, price, stock"] --> E
+    H --> I["Commerce service (Medusa or equivalent)"]
+    J["Payload CMS: editorial content"] --> K["Next.js storefront / server rendering"]
+    F --> L["Search API: query, facets, bounded pagination"]
+    L --> K
+    G --> K
+    I --> K
+    M["CDN / cache with invalidation"] <--> K
+    K --> N["Search / listing / product detail pages"]
+```
+
+**Request path.** Next.js renders the selected subsidiary's pages. Search and facets come from Elasticsearch projections via a bounded search API. Product details are hydrated from the canonical product API; editorial content comes from Payload; authoritative price, availability and checkout validation belong to commerce/offer services. The storefront must not trust browser-submitted prices.
+
+**Indexing and freshness.** Normalise supplier/PIM updates, use stable product and variant IDs, queue idempotent versioned index updates, batch writes, and handle deletes. Track index lag and reconcile the index with the source of record. Subsidiary visibility and searchable price/stock projections must be scoped to the requesting subsidiary; define acceptable staleness explicitly.
+
+**Variants and discovery.** Index one logical product for result counts and facet aggregation, with variant-level SKU/technical fields available for matching. Preserve the matched variant so a catalogue-number search can lead to the correct option on the product page. Avoid counting variants as separate products unless that is an explicit business requirement.
+
+**Caching, SEO and performance.** Cache editorial and safe public product data with bounded TTLs and event-driven invalidation; isolate subsidiary-specific offers to prevent price leakage. Use server-rendered product metadata, canonical URLs, structured data, sitemap rules and appropriate robots directives in production. Measure p95 search/PDP latency, index freshness, cache hit rates and load behaviour with realistic data before setting service-level targets. Prefer cursor/search_after pagination for deep result sets instead of unrestricted offsets.
+
+**Failure handling.** Retain the last healthy search index during reindexing, retry transient ingestion failures with backoff and dead-letter queues, monitor missing supplier feeds, and define user-facing degraded states for unavailable search, CMS or commerce. Never silently present stale stock or accept checkout based on cached prices.
+
+**Trade-offs.** Elasticsearch offers relevant full-text search and faceting but adds operational and indexing complexity; a managed search service is an alternative. Keeping PIM as the system of record avoids dual writes, while search projections trade perfect freshness for speed. Caching improves response time but needs explicit invalidation. One shared codebase reduces duplication across subsidiaries, but tenant isolation must be tested. Real Medusa/Payload integrations require adapters and operational services; the mock JSON endpoints are not compatible production substitutes.
+
 ## Product galleries and variant dimensions
 
 Product cards and detail pages use local, clearly labelled **synthetic SVG illustrations** in `public/mock-products`, not images of real research products. The detail page offers a thumbnail gallery and an interactive selector.
