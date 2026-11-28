@@ -1,4 +1,4 @@
-# Multi-storefront product discovery and checkout — technical proof of concept
+# Product discovery at scale — Next.js technical proof of concept
 
 A small Next.js App Router / React / TypeScript demo using entirely synthetic research products. Requires Node.js 22. No environment variables or external services by default.
 
@@ -13,7 +13,7 @@ Open http://localhost:3000. Use `npm test`, `npm run typecheck`, and `npm run bu
 
 ## Demonstration
 
-1. Visit `/alpha` or `/beta` to see independently branded homepages using mock Payload CMS editorial JSON.
+1. Visit `/alpha` for the primary Cambridge Bioscience example. `/beta` is an optional second-brand demonstration, not part of the required single-subsidiary example.
 2. Search products, browse category descriptions, and open a product with variant SKUs and site-specific pricing.
 3. Select an in-stock variant and click **Add to basket**. Visit `/alpha/cart` or `/beta/cart`.
 4. Increase/decrease quantities, see stock validation and recalculated illustrative prices, VAT and delivery, then click **Simulate checkout**. The demo returns a made-up order ID **without** saving an order, collecting customer details or taking payment.
@@ -38,6 +38,10 @@ To call either commerce POST endpoint, send `Content-Type: application/json` and
 
 The storefront uses the same commerce endpoints. Selections are stored per-site in browser localStorage; nothing is persisted on the server.
 
+## Scope relative to the interview brief
+
+The brief calls for (1) a proposed architecture for discovery and product detail pages at roughly 15 million products, (2) one small Next.js working example, and (3) discussion of trade-offs. The implemented Cambridge product discovery flow is the working example. Basket/checkout, simulated CMS/commerce endpoints and the Nordic storefront are extra demonstrations, **not** claimed requirements. The architecture below is a *proposal*, not an implemented 15-million-product platform. The discussion topics to prepare include deliberately omitted features, scale, buy versus build, production readiness and first-three-month priorities.
+
 ## Architecture
 
 | Concern | Mock data and logic | Frontend adapter | JSON endpoint |
@@ -53,8 +57,8 @@ The mock Medusa module is **inspired by** Medusa's concepts of carts, line items
 
 ## Scope and boundaries
 
-- All data is made up. Thirteen logical products contain 30 variants, each with a site-specific offer. Prices are GBP exclusive of VAT, stock values are illustrative. The demo applies a simplistic 20% tax to items and delivery, plus JSON-configured flat shipping / free-shipping threshold. Neither constitutes a production tax or shipping calculation.
-- Site paths `/alpha` and `/beta` stand in for domain mapping. Alpha and Beta have distinct offers and content. Products not offered by a site are not accessible there. Search and catalogue details are API-driven. Search currently filters an in-memory dataset and is not backed by Elasticsearch.
+- All data is made up. Thirteen logical products contain 30 variants with subsidiary-specific offers. Cambridge prices are GBP and Nordic prices are EUR, displayed exclusive of VAT; stock values are illustrative. The demo applies a simplistic 20% tax to items and delivery, plus JSON-configured flat shipping / free-shipping threshold. Neither constitutes a production tax or shipping calculation.
+- Site paths `/alpha` and `/beta` stand in for domain mapping; the technical brief requires only one subsidiary example, so `/alpha` is the main demonstration. Alpha and Beta have distinct offers and content. Products not offered by a site are not accessible there. Search and catalogue details are API-driven. Search currently filters an in-memory dataset and is not backed by Elasticsearch.
 - The Payload mock is read-only JSON with no editor, workflow, authentication or CMS server. The Medusa mock has no database, real carts or orders, checkout addresses, payment capture, fulfillment, live inventory or authentication.
 - To integrate real services, map each adapter to Europa Biosite's central product API, real Elasticsearch, Payload and Medusa V2 separately. Real Medusa would generally run as its own service, with region, publishable API key, variant IDs and Medusa SDK / Store API contracts handled securely rather than directly exposing server secrets to the browser.
 - For the intended 15-million-product catalogue, plan durable and idempotent PIM integration, robust indexing and performance tests, batching and bounded pagination, tenant-specific pricing/stock availability, suitable caches and failure policies. Do not imply this small demo benchmarks that scale.
