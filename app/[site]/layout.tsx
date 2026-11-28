@@ -33,8 +33,18 @@ export default async function SiteLayout({
         </div>
       </header>
       <main className="w-full min-w-0 px-4 py-8 sm:px-6 lg:px-8 lg:py-10 2xl:px-10">{children}</main>
-      <footer className="w-full px-4 py-8 text-sm text-slate-500 sm:px-6 lg:px-8 2xl:px-10">
-        Technical proof of concept · Synthetic data · No live orders or payments
+      <footer className="mt-auto border-t border-slate-200 bg-white px-4 py-8 text-sm text-slate-600 sm:px-6 lg:px-8 2xl:px-10">
+        <div className="flex w-full flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="font-semibold text-slate-900">{sites[site]}</p>
+            <p className="mt-1 text-xs text-slate-500">Technical proof of concept · Synthetic data · No live orders or payments</p>
+          </div>
+          <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-6 gap-y-2">
+            <Link href={'/' + site} className="hover:text-teal-700 hover:underline">Home</Link>
+            <Link href={'/' + site + '/products'} className="hover:text-teal-700 hover:underline">Products</Link>
+            <Link href={'/' + site + '/cart'} className="hover:text-teal-700 hover:underline">Basket (demo)</Link>
+          </nav>
+        </div>
       </footer>
     </>
   );
