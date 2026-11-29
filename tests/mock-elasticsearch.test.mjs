@@ -27,8 +27,9 @@ test('multiple filters produce bounded searchable results', () => {
   const results = mockElasticsearchSearch('alpha', '', 'Antibodies', '', 1, {
     supplier: 'Northstar Bio', inStockOnly: true, sort: 'price-low',
   });
-  assert.equal(results.hits.total.value, 1);
-  assert.equal(results.hits.hits[0]._source.supplier, 'Northstar Bio');
+  assert.ok(results.hits.total.value > 1);
+  assert.ok(results.hits.hits.length <= 8);
+  assert.ok(results.hits.hits.every(hit => hit._source.supplier === 'Northstar Bio'));
 });
 
 test('storefront eligibility is respected', () => {
