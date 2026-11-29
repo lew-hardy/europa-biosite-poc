@@ -18,7 +18,7 @@ test('subsidiary offers are isolated', () => {
 });
 
 test('facets and pagination', () => {
-  assert.equal(search('alpha', '', 'Antibodies', 'Rabbit', 1).total, 2);
+  assert.equal(search('alpha', '', 'Antibodies', 'Rabbit', 1).total, catalogue('alpha').filter(p => p.category === 'Antibodies' && p.attribute === 'Rabbit').length);
   const a = search('alpha', '', '', '', 1);
   const b = search('alpha', '', '', '', 2);
   assert.equal(a.items.length, 8);
@@ -29,8 +29,9 @@ test('facets and pagination', () => {
 
 test('supplier filters and facets count logical products', () => {
   const result = search('alpha', '', 'Antibodies', '', 1, { supplier: 'Northstar Bio' });
-  assert.equal(result.total, 1);
-  assert.equal(result.items[0].supplier, 'Northstar Bio');
+  assert.equal(result.total, catalogue('alpha').filter(p => p.category === 'Antibodies' && p.supplier === 'Northstar Bio').length);
+  assert.ok(result.total > 1);
+  assert.ok(result.items.every(p => p.supplier === 'Northstar Bio'));
   assert.ok(result.suppliers.some(([name]) => name === 'HelixLab Research'));
 });
 
@@ -68,4 +69,15 @@ test('invalid URL price and sorting options do not activate filters', () => {
 test('suppliers and prices are scoped to the chosen storefront', () => {
   assert.equal(search('beta', 'BIO-1003-1', '', '', 1).total, 0);
   assert.equal(search('alpha', 'BIO-1003-1', '', '', 1).total, 1);
+});
+
+test('expanded catalogue supports multiple pages and unique product and variant IDs', () => {
+  for (const site of ['alpha', 'beta']) {
+    const products = catalogue(site);
+    assert.ok(products.length >= 40);
+    assert.equal(new Set(products.map(p => p.id)).size, products.length);
+    const skus = products.flatMap(p => p.variants.map(v => v.sku));
+    assert.equal(new Set(skus).size, skus.length);
+    assert.ok(search(site, '', '', '', 1).pages >= 5);
+  }
 });
