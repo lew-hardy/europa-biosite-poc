@@ -242,12 +242,19 @@ async function CatalogueResults({ site, searchParams }: { site: Site; searchPara
               {extras.minPrice !== undefined && <input type="hidden" name="minPrice" value={extras.minPrice} />}
               {extras.maxPrice !== undefined && <input type="hidden" name="maxPrice" value={extras.maxPrice} />}
               <label htmlFor="catalogue-sort" className="text-sm text-slate-600">Sort by</label>
-              <select id="catalogue-sort" name="sort" defaultValue={sort}
-                className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
-                {Object.entries(sortNames).map(([value, label]) => (
-                  <option key={value} value={value}>{label}</option>
-                ))}
-              </select>
+              <div className="relative">
+                <select id="catalogue-sort" name="sort" defaultValue={sort}
+                  className="cursor-pointer appearance-none rounded-lg border border-slate-300 bg-white py-2 pl-3 pr-9 text-sm">
+                  {Object.entries(sortNames).map(([value, label]) => (
+                    <option key={value} value={value}>{label}</option>
+                  ))}
+                </select>
+                <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor"
+                  strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"
+                  className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-700">
+                  <path d="m6 8 4 4 4-4" />
+                </svg>
+              </div>
               <button type="submit"
                 className="rounded-lg border border-teal-700 px-3 py-2 text-sm font-semibold text-teal-800 hover:bg-teal-50">
                 Sort
