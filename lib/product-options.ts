@@ -32,9 +32,15 @@ export function findMatchingVariant(
   });
 }
 
-export function initialVariant(variants: Variant[], site: Site): Variant | undefined {
-  return variants.find((variant) => (variant.offers[site]?.stock ?? 0) > 0)
-    ?? variants[0];
+export function variantBySku(variants: Variant[], site: Site, sku = ''): Variant | undefined {
+  const query = sku.trim().toLowerCase();
+  return query ? variants.find((variant) => variant.offers[site] && variant.sku.toLowerCase() === query) : undefined;
+}
+
+export function initialVariant(variants: Variant[], site: Site, sku = ''): Variant | undefined {
+  return variantBySku(variants, site, sku)
+    ?? variants.find((variant) => (variant.offers[site]?.stock ?? 0) > 0)
+    ?? variants.find((variant) => variant.offers[site]);
 }
 
 export function productImages(product: Product): string[] {
