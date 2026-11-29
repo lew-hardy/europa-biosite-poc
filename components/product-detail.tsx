@@ -14,12 +14,12 @@ import {
 } from '../lib/product-options';
 import AddToCartButton from './add-to-cart-button';
 
-export default function ProductDetail({ product, site }: { product: Product; site: Site }) {
+export default function ProductDetail({ product, site, initialSku }: { product: Product; site: Site; initialSku?: string }) {
   const images = productImages(product);
   const groups = optionGroups(product.variants);
   const [activeImage, setActiveImage] = useState(0);
   const [selection, setSelection] = useState<Record<string, string>>(
-    () => variantOptions(initialVariant(product.variants, site) ?? product.variants[0]),
+    () => variantOptions(initialVariant(product.variants, site, initialSku) ?? product.variants[0]),
   );
   const selectedVariant = findMatchingVariant(product.variants, selection);
   const offer = selectedVariant?.offers[site];
