@@ -50,6 +50,7 @@ export async function listProducts(
       pages: found.pagination.pages,
       page: found.pagination.page,
       pageSize: found.pagination.pageSize,
+      priceRange: found.aggregations.starting_price_stats,
       categories: found.aggregations.categories.buckets.map(
         ({ key, doc_count }): [string, number] => [key, doc_count],
       ),
