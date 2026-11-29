@@ -5,7 +5,7 @@ import ProductDetail from '../../../../components/product-detail';
 import { isSite, sites } from '../../../../lib/catalog';
 import { loadProduct } from '../../../../lib/product-api';
 
-type Props = { params: Promise<{ site: string; id: string }> };
+type Props = { params: Promise<{ site: string; id: string }>; searchParams: Promise<{ sku?: string | string[] }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { site, id } = await params;
@@ -16,11 +16,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : {};
 }
 
-export default async function Detail({ params }: Props) {
+export default async function Detail({ params, searchParams }: Props) {
   const { site, id } = await params;
   if (!isSite(site)) notFound();
   const product = await loadProduct(site, id);
   if (!product) notFound();
+  const { sku } = await searchParams;
+  const initialSku = typeof sku === 'string' ? sku : undefined;
 
   return (
     <div className="mx-auto w-full max-w-7xl">
@@ -33,7 +35,7 @@ export default async function Detail({ params }: Props) {
         <span aria-hidden="true">/</span>
         <span aria-current="page" className="text-slate-700">{product.name}</span>
       </nav>
-      <ProductDetail product={product} site={site} />
+      <ProductDetail key={product.id + ':' + (initialSku ?? '')} product={product} site={site} initialSku={initialSku} />
     </div>
   );
 }
