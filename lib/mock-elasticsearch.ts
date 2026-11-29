@@ -35,6 +35,7 @@ export function mockElasticsearchSearch(
       })),
     },
     aggregations: {
+      starting_price_stats: { min: result.priceRange.min, max: result.priceRange.max },
       categories: buckets(result.categories),
       attributes: buckets(result.attributes),
       suppliers: buckets(result.suppliers),
