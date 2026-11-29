@@ -2,6 +2,8 @@
 
 A Next.js App Router, React and TypeScript proof of concept for product discovery across subsidiary storefronts. All catalogue data, suppliers, prices and illustrations are synthetic.
 
+**Live demo:** [Cambridge storefront](https://europa-biosite-poc.vercel.app/alpha) · [Nordic storefront](https://europa-biosite-poc.vercel.app/beta)
+
 ## Project scope
 
 The application demonstrates product discovery, faceted search and product detail pages using simulated search, commerce and CMS services. Two storefronts illustrate subsidiary-specific pricing, availability and currencies. The proposed production architecture targets approximately 15 million SKUs; the working example is intentionally small and is not a production-ready implementation.
