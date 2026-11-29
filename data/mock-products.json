@@ -549,5 +549,1389 @@
         }
       }
     ]
+  },
+  {
+    "id": "anti-cd20-antibody",
+    "name": "Anti-CD20 antibody",
+    "category": "Antibodies",
+    "attribute": "Mouse",
+    "supplier": "Northstar Bio",
+    "description": "Illustrative Anti-CD20 antibody for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1100-1",
+        "size": "50 µg",
+        "offers": {
+          "alpha": {
+            "price": 35,
+            "stock": 0
+          },
+          "beta": {
+            "price": 48.6,
+            "stock": 0
+          }
+        }
+      },
+      {
+        "sku": "BIO-1100-2",
+        "size": "100 µg",
+        "offers": {
+          "alpha": {
+            "price": 70,
+            "stock": 0
+          },
+          "beta": {
+            "price": 89.2,
+            "stock": 0
+          }
+        }
+      },
+      {
+        "sku": "BIO-1100-3",
+        "size": "250 µg",
+        "offers": {
+          "alpha": {
+            "price": 105,
+            "stock": 0
+          },
+          "beta": {
+            "price": 129.8,
+            "stock": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "anti-cd45-antibody",
+    "name": "Anti-CD45 antibody",
+    "category": "Antibodies",
+    "attribute": "Rabbit",
+    "supplier": "HelixLab Research",
+    "description": "Illustrative Anti-CD45 antibody for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1101-1",
+        "size": "50 µg",
+        "offers": {
+          "alpha": {
+            "price": 52,
+            "stock": 7
+          },
+          "beta": {
+            "price": 68.32,
+            "stock": 4
+          }
+        }
+      },
+      {
+        "sku": "BIO-1101-2",
+        "size": "100 µg",
+        "offers": {
+          "alpha": {
+            "price": 87,
+            "stock": 14
+          },
+          "beta": {
+            "price": 108.92,
+            "stock": 11
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "anti-cd56-antibody",
+    "name": "Anti-CD56 antibody",
+    "category": "Antibodies",
+    "attribute": "Mouse",
+    "supplier": "CellAxis Scientific",
+    "description": "Illustrative Anti-CD56 antibody for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1102-1",
+        "size": "50 µg",
+        "offers": {
+          "alpha": {
+            "price": 69,
+            "stock": 10
+          },
+          "beta": {
+            "price": 88.04,
+            "stock": 7
+          }
+        }
+      },
+      {
+        "sku": "BIO-1102-2",
+        "size": "100 µg",
+        "offers": {
+          "alpha": {
+            "price": 104,
+            "stock": 17
+          },
+          "beta": {
+            "price": 128.64,
+            "stock": 14
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "anti-cd68-antibody",
+    "name": "Anti-CD68 antibody",
+    "category": "Antibodies",
+    "attribute": "Rabbit",
+    "supplier": "Meridian Life Sciences",
+    "description": "Illustrative Anti-CD68 antibody for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1103-1",
+        "size": "50 µg",
+        "offers": {
+          "alpha": {
+            "price": 86,
+            "stock": 13
+          },
+          "beta": {
+            "price": 107.76,
+            "stock": 10
+          }
+        }
+      },
+      {
+        "sku": "BIO-1103-2",
+        "size": "100 µg",
+        "offers": {
+          "alpha": {
+            "price": 121,
+            "stock": 20
+          },
+          "beta": {
+            "price": 148.36,
+            "stock": 17
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "anti-cd31-antibody",
+    "name": "Anti-CD31 antibody",
+    "category": "Antibodies",
+    "attribute": "Rat",
+    "supplier": "Atlas Cell Science",
+    "description": "Illustrative Anti-CD31 antibody for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1104-1",
+        "size": "50 µg",
+        "offers": {
+          "alpha": {
+            "price": 103,
+            "stock": 16
+          },
+          "beta": {
+            "price": 127.48,
+            "stock": 13
+          }
+        }
+      },
+      {
+        "sku": "BIO-1104-2",
+        "size": "100 µg",
+        "offers": {
+          "alpha": {
+            "price": 138,
+            "stock": 0
+          },
+          "beta": {
+            "price": 168.08,
+            "stock": 0
+          }
+        }
+      },
+      {
+        "sku": "BIO-1104-3",
+        "size": "250 µg",
+        "offers": {
+          "alpha": {
+            "price": 173,
+            "stock": 30
+          },
+          "beta": {
+            "price": 208.68,
+            "stock": 27
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "anti-ki-67-antibody",
+    "name": "Anti-Ki-67 antibody",
+    "category": "Antibodies",
+    "attribute": "Rabbit",
+    "supplier": "Northstar Bio",
+    "description": "Illustrative Anti-Ki-67 antibody for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1105-1",
+        "size": "50 µg",
+        "offers": {
+          "alpha": {
+            "price": 120,
+            "stock": 0
+          },
+          "beta": {
+            "price": 147.2,
+            "stock": 0
+          }
+        }
+      },
+      {
+        "sku": "BIO-1105-2",
+        "size": "100 µg",
+        "offers": {
+          "alpha": {
+            "price": 155,
+            "stock": 26
+          },
+          "beta": {
+            "price": 187.8,
+            "stock": 23
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "anti-beta-actin-antibody",
+    "name": "Anti-beta-actin antibody",
+    "category": "Antibodies",
+    "attribute": "Mouse",
+    "supplier": "HelixLab Research",
+    "description": "Illustrative Anti-beta-actin antibody for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1106-1",
+        "size": "50 µg",
+        "offers": {
+          "alpha": {
+            "price": 137,
+            "stock": 22
+          }
+        }
+      },
+      {
+        "sku": "BIO-1106-2",
+        "size": "100 µg",
+        "offers": {
+          "alpha": {
+            "price": 172,
+            "stock": 29
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "anti-tubulin-antibody",
+    "name": "Anti-tubulin antibody",
+    "category": "Antibodies",
+    "attribute": "Rabbit",
+    "supplier": "CellAxis Scientific",
+    "description": "Illustrative Anti-tubulin antibody for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1107-1",
+        "size": "50 µg",
+        "offers": {
+          "alpha": {
+            "price": 154,
+            "stock": 25
+          },
+          "beta": {
+            "price": 186.64,
+            "stock": 22
+          }
+        }
+      },
+      {
+        "sku": "BIO-1107-2",
+        "size": "100 µg",
+        "offers": {
+          "alpha": {
+            "price": 189,
+            "stock": 32
+          },
+          "beta": {
+            "price": 227.24,
+            "stock": 29
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "anti-p53-antibody",
+    "name": "Anti-p53 antibody",
+    "category": "Antibodies",
+    "attribute": "Mouse",
+    "supplier": "Meridian Life Sciences",
+    "description": "Illustrative Anti-p53 antibody for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1108-1",
+        "size": "50 µg",
+        "offers": {
+          "alpha": {
+            "price": 171,
+            "stock": 28
+          },
+          "beta": {
+            "price": 206.36,
+            "stock": 0
+          }
+        }
+      },
+      {
+        "sku": "BIO-1108-2",
+        "size": "100 µg",
+        "offers": {
+          "alpha": {
+            "price": 206,
+            "stock": 5
+          },
+          "beta": {
+            "price": 246.96,
+            "stock": 0
+          }
+        }
+      },
+      {
+        "sku": "BIO-1108-3",
+        "size": "250 µg",
+        "offers": {
+          "alpha": {
+            "price": 241,
+            "stock": 0
+          },
+          "beta": {
+            "price": 287.56,
+            "stock": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "anti-gfap-antibody",
+    "name": "Anti-GFAP antibody",
+    "category": "Antibodies",
+    "attribute": "Chicken",
+    "supplier": "Atlas Cell Science",
+    "description": "Illustrative Anti-GFAP antibody for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1109-1",
+        "size": "50 µg",
+        "offers": {
+          "alpha": {
+            "price": 43,
+            "stock": 0
+          },
+          "beta": {
+            "price": 57.88,
+            "stock": 0
+          }
+        }
+      },
+      {
+        "sku": "BIO-1109-2",
+        "size": "100 µg",
+        "offers": {
+          "alpha": {
+            "price": 78,
+            "stock": 0
+          },
+          "beta": {
+            "price": 98.48,
+            "stock": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "anti-vimentin-antibody",
+    "name": "Anti-vimentin antibody",
+    "category": "Antibodies",
+    "attribute": "Rabbit",
+    "supplier": "Northstar Bio",
+    "description": "Illustrative Anti-vimentin antibody for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1110-1",
+        "size": "50 µg",
+        "offers": {
+          "beta": {
+            "price": 77.6,
+            "stock": 0
+          }
+        }
+      },
+      {
+        "sku": "BIO-1110-2",
+        "size": "100 µg",
+        "offers": {
+          "beta": {
+            "price": 118.2,
+            "stock": 8
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "anti-cd11b-antibody",
+    "name": "Anti-CD11b antibody",
+    "category": "Antibodies",
+    "attribute": "Rat",
+    "supplier": "HelixLab Research",
+    "description": "Illustrative Anti-CD11b antibody for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1111-1",
+        "size": "50 µg",
+        "offers": {
+          "alpha": {
+            "price": 77,
+            "stock": 7
+          },
+          "beta": {
+            "price": 97.32,
+            "stock": 4
+          }
+        }
+      },
+      {
+        "sku": "BIO-1111-2",
+        "size": "100 µg",
+        "offers": {
+          "alpha": {
+            "price": 112,
+            "stock": 14
+          },
+          "beta": {
+            "price": 137.92,
+            "stock": 11
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "il-1-beta-elisa-kit",
+    "name": "IL-1 beta ELISA kit",
+    "category": "Assay kits",
+    "attribute": "Human",
+    "supplier": "CellAxis Scientific",
+    "description": "Illustrative IL-1 beta ELISA kit for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1112-1",
+        "size": "48 tests",
+        "offers": {
+          "alpha": {
+            "price": 94,
+            "stock": 10
+          },
+          "beta": {
+            "price": 117.04,
+            "stock": 7
+          }
+        }
+      },
+      {
+        "sku": "BIO-1112-2",
+        "size": "96 tests",
+        "offers": {
+          "alpha": {
+            "price": 129,
+            "stock": 17
+          },
+          "beta": {
+            "price": 157.64,
+            "stock": 14
+          }
+        }
+      },
+      {
+        "sku": "BIO-1112-3",
+        "size": "192 tests",
+        "offers": {
+          "alpha": {
+            "price": 164,
+            "stock": 24
+          },
+          "beta": {
+            "price": 198.24,
+            "stock": 21
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "il-4-elisa-kit",
+    "name": "IL-4 ELISA kit",
+    "category": "Assay kits",
+    "attribute": "Mouse",
+    "supplier": "Meridian Life Sciences",
+    "description": "Illustrative IL-4 ELISA kit for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1113-1",
+        "size": "48 tests",
+        "offers": {
+          "alpha": {
+            "price": 111,
+            "stock": 13
+          }
+        }
+      },
+      {
+        "sku": "BIO-1113-2",
+        "size": "96 tests",
+        "offers": {
+          "alpha": {
+            "price": 146,
+            "stock": 20
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "il-8-elisa-kit",
+    "name": "IL-8 ELISA kit",
+    "category": "Assay kits",
+    "attribute": "Human",
+    "supplier": "Atlas Cell Science",
+    "description": "Illustrative IL-8 ELISA kit for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1114-1",
+        "size": "48 tests",
+        "offers": {
+          "alpha": {
+            "price": 128,
+            "stock": 16
+          },
+          "beta": {
+            "price": 156.48,
+            "stock": 13
+          }
+        }
+      },
+      {
+        "sku": "BIO-1114-2",
+        "size": "96 tests",
+        "offers": {
+          "alpha": {
+            "price": 163,
+            "stock": 0
+          },
+          "beta": {
+            "price": 197.08,
+            "stock": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "ifn-gamma-elisa-kit",
+    "name": "IFN-gamma ELISA kit",
+    "category": "Assay kits",
+    "attribute": "Human",
+    "supplier": "Northstar Bio",
+    "description": "Illustrative IFN-gamma ELISA kit for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1115-1",
+        "size": "48 tests",
+        "offers": {
+          "alpha": {
+            "price": 145,
+            "stock": 0
+          },
+          "beta": {
+            "price": 176.2,
+            "stock": 0
+          }
+        }
+      },
+      {
+        "sku": "BIO-1115-2",
+        "size": "96 tests",
+        "offers": {
+          "alpha": {
+            "price": 180,
+            "stock": 26
+          },
+          "beta": {
+            "price": 216.8,
+            "stock": 23
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vegf-elisa-kit",
+    "name": "VEGF ELISA kit",
+    "category": "Assay kits",
+    "attribute": "Mouse",
+    "supplier": "HelixLab Research",
+    "description": "Illustrative VEGF ELISA kit for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1116-1",
+        "size": "48 tests",
+        "offers": {
+          "alpha": {
+            "price": 162,
+            "stock": 22
+          },
+          "beta": {
+            "price": 195.92,
+            "stock": 0
+          }
+        }
+      },
+      {
+        "sku": "BIO-1116-2",
+        "size": "96 tests",
+        "offers": {
+          "alpha": {
+            "price": 197,
+            "stock": 29
+          },
+          "beta": {
+            "price": 236.52,
+            "stock": 0
+          }
+        }
+      },
+      {
+        "sku": "BIO-1116-3",
+        "size": "192 tests",
+        "offers": {
+          "alpha": {
+            "price": 232,
+            "stock": 6
+          },
+          "beta": {
+            "price": 277.12,
+            "stock": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tgf-beta-elisa-kit",
+    "name": "TGF-beta ELISA kit",
+    "category": "Assay kits",
+    "attribute": "Human",
+    "supplier": "CellAxis Scientific",
+    "description": "Illustrative TGF-beta ELISA kit for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1117-1",
+        "size": "48 tests",
+        "offers": {
+          "alpha": {
+            "price": 179,
+            "stock": 25
+          },
+          "beta": {
+            "price": 215.64,
+            "stock": 22
+          }
+        }
+      },
+      {
+        "sku": "BIO-1117-2",
+        "size": "96 tests",
+        "offers": {
+          "alpha": {
+            "price": 214,
+            "stock": 32
+          },
+          "beta": {
+            "price": 256.24,
+            "stock": 29
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "glucose-assay-kit",
+    "name": "Glucose assay kit",
+    "category": "Assay kits",
+    "attribute": "Universal",
+    "supplier": "Meridian Life Sciences",
+    "description": "Illustrative Glucose assay kit for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1118-1",
+        "size": "48 tests",
+        "offers": {
+          "alpha": {
+            "price": 51,
+            "stock": 0
+          },
+          "beta": {
+            "price": 67.16,
+            "stock": 0
+          }
+        }
+      },
+      {
+        "sku": "BIO-1118-2",
+        "size": "96 tests",
+        "offers": {
+          "alpha": {
+            "price": 86,
+            "stock": 0
+          },
+          "beta": {
+            "price": 107.76,
+            "stock": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "lactate-assay-kit",
+    "name": "Lactate assay kit",
+    "category": "Assay kits",
+    "attribute": "Universal",
+    "supplier": "Atlas Cell Science",
+    "description": "Illustrative Lactate assay kit for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1119-1",
+        "size": "48 tests",
+        "offers": {
+          "alpha": {
+            "price": 68,
+            "stock": 31
+          },
+          "beta": {
+            "price": 86.88,
+            "stock": 28
+          }
+        }
+      },
+      {
+        "sku": "BIO-1119-2",
+        "size": "96 tests",
+        "offers": {
+          "alpha": {
+            "price": 103,
+            "stock": 0
+          },
+          "beta": {
+            "price": 127.48,
+            "stock": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "protein-quantification-assay-kit",
+    "name": "Protein quantification assay kit",
+    "category": "Assay kits",
+    "attribute": "Universal",
+    "supplier": "Northstar Bio",
+    "description": "Illustrative Protein quantification assay kit for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1120-1",
+        "size": "48 tests",
+        "offers": {
+          "alpha": {
+            "price": 85,
+            "stock": 0
+          }
+        }
+      },
+      {
+        "sku": "BIO-1120-2",
+        "size": "96 tests",
+        "offers": {
+          "alpha": {
+            "price": 120,
+            "stock": 11
+          }
+        }
+      },
+      {
+        "sku": "BIO-1120-3",
+        "size": "192 tests",
+        "offers": {
+          "alpha": {
+            "price": 155,
+            "stock": 18
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "ldh-assay-kit",
+    "name": "LDH assay kit",
+    "category": "Assay kits",
+    "attribute": "Universal",
+    "supplier": "HelixLab Research",
+    "description": "Illustrative LDH assay kit for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1121-1",
+        "size": "48 tests",
+        "offers": {
+          "beta": {
+            "price": 126.32,
+            "stock": 4
+          }
+        }
+      },
+      {
+        "sku": "BIO-1121-2",
+        "size": "96 tests",
+        "offers": {
+          "beta": {
+            "price": 166.92,
+            "stock": 11
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "caspase-3-assay-kit",
+    "name": "Caspase-3 assay kit",
+    "category": "Assay kits",
+    "attribute": "Universal",
+    "supplier": "CellAxis Scientific",
+    "description": "Illustrative Caspase-3 assay kit for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1122-1",
+        "size": "48 tests",
+        "offers": {
+          "alpha": {
+            "price": 119,
+            "stock": 10
+          },
+          "beta": {
+            "price": 146.04,
+            "stock": 7
+          }
+        }
+      },
+      {
+        "sku": "BIO-1122-2",
+        "size": "96 tests",
+        "offers": {
+          "alpha": {
+            "price": 154,
+            "stock": 17
+          },
+          "beta": {
+            "price": 186.64,
+            "stock": 14
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "recombinant-il-4",
+    "name": "Recombinant IL-4",
+    "category": "Proteins",
+    "attribute": "Human",
+    "supplier": "Meridian Life Sciences",
+    "description": "Illustrative Recombinant IL-4 for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1123-1",
+        "size": "50 µg",
+        "offers": {
+          "alpha": {
+            "price": 136,
+            "stock": 13
+          },
+          "beta": {
+            "price": 165.76,
+            "stock": 10
+          }
+        }
+      },
+      {
+        "sku": "BIO-1123-2",
+        "size": "100 µg",
+        "offers": {
+          "alpha": {
+            "price": 171,
+            "stock": 20
+          },
+          "beta": {
+            "price": 206.36,
+            "stock": 17
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "recombinant-il-7",
+    "name": "Recombinant IL-7",
+    "category": "Proteins",
+    "attribute": "Mouse",
+    "supplier": "Atlas Cell Science",
+    "description": "Illustrative Recombinant IL-7 for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1124-1",
+        "size": "50 µg",
+        "offers": {
+          "alpha": {
+            "price": 153,
+            "stock": 16
+          },
+          "beta": {
+            "price": 185.48,
+            "stock": 0
+          }
+        }
+      },
+      {
+        "sku": "BIO-1124-2",
+        "size": "100 µg",
+        "offers": {
+          "alpha": {
+            "price": 188,
+            "stock": 0
+          },
+          "beta": {
+            "price": 226.08,
+            "stock": 0
+          }
+        }
+      },
+      {
+        "sku": "BIO-1124-3",
+        "size": "250 µg",
+        "offers": {
+          "alpha": {
+            "price": 223,
+            "stock": 30
+          },
+          "beta": {
+            "price": 266.68,
+            "stock": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "recombinant-il-15",
+    "name": "Recombinant IL-15",
+    "category": "Proteins",
+    "attribute": "Human",
+    "supplier": "Northstar Bio",
+    "description": "Illustrative Recombinant IL-15 for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1125-1",
+        "size": "50 µg",
+        "offers": {
+          "alpha": {
+            "price": 170,
+            "stock": 0
+          },
+          "beta": {
+            "price": 205.2,
+            "stock": 0
+          }
+        }
+      },
+      {
+        "sku": "BIO-1125-2",
+        "size": "100 µg",
+        "offers": {
+          "alpha": {
+            "price": 205,
+            "stock": 26
+          },
+          "beta": {
+            "price": 245.8,
+            "stock": 23
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "recombinant-vegf-a",
+    "name": "Recombinant VEGF-A",
+    "category": "Proteins",
+    "attribute": "Human",
+    "supplier": "HelixLab Research",
+    "description": "Illustrative Recombinant VEGF-A for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1126-1",
+        "size": "50 µg",
+        "offers": {
+          "alpha": {
+            "price": 42,
+            "stock": 22
+          },
+          "beta": {
+            "price": 56.72,
+            "stock": 19
+          }
+        }
+      },
+      {
+        "sku": "BIO-1126-2",
+        "size": "100 µg",
+        "offers": {
+          "alpha": {
+            "price": 77,
+            "stock": 29
+          },
+          "beta": {
+            "price": 97.32,
+            "stock": 26
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "recombinant-ifn-gamma",
+    "name": "Recombinant IFN-gamma",
+    "category": "Proteins",
+    "attribute": "Mouse",
+    "supplier": "CellAxis Scientific",
+    "description": "Illustrative Recombinant IFN-gamma for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1127-1",
+        "size": "50 µg",
+        "offers": {
+          "alpha": {
+            "price": 59,
+            "stock": 0
+          }
+        }
+      },
+      {
+        "sku": "BIO-1127-2",
+        "size": "100 µg",
+        "offers": {
+          "alpha": {
+            "price": 94,
+            "stock": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "recombinant-tnf-alpha",
+    "name": "Recombinant TNF-alpha",
+    "category": "Proteins",
+    "attribute": "Human",
+    "supplier": "Meridian Life Sciences",
+    "description": "Illustrative Recombinant TNF-alpha for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1128-1",
+        "size": "50 µg",
+        "offers": {
+          "alpha": {
+            "price": 76,
+            "stock": 28
+          },
+          "beta": {
+            "price": 96.16,
+            "stock": 25
+          }
+        }
+      },
+      {
+        "sku": "BIO-1128-2",
+        "size": "100 µg",
+        "offers": {
+          "alpha": {
+            "price": 111,
+            "stock": 5
+          },
+          "beta": {
+            "price": 136.76,
+            "stock": 2
+          }
+        }
+      },
+      {
+        "sku": "BIO-1128-3",
+        "size": "250 µg",
+        "offers": {
+          "alpha": {
+            "price": 146,
+            "stock": 0
+          },
+          "beta": {
+            "price": 177.36,
+            "stock": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "recombinant-gm-csf",
+    "name": "Recombinant GM-CSF",
+    "category": "Proteins",
+    "attribute": "Mouse",
+    "supplier": "Atlas Cell Science",
+    "description": "Illustrative Recombinant GM-CSF for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1129-1",
+        "size": "50 µg",
+        "offers": {
+          "alpha": {
+            "price": 93,
+            "stock": 31
+          },
+          "beta": {
+            "price": 115.88,
+            "stock": 28
+          }
+        }
+      },
+      {
+        "sku": "BIO-1129-2",
+        "size": "100 µg",
+        "offers": {
+          "alpha": {
+            "price": 128,
+            "stock": 0
+          },
+          "beta": {
+            "price": 156.48,
+            "stock": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "recombinant-tgf-beta-1",
+    "name": "Recombinant TGF-beta 1",
+    "category": "Proteins",
+    "attribute": "Human",
+    "supplier": "Northstar Bio",
+    "description": "Illustrative Recombinant TGF-beta 1 for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1130-1",
+        "size": "50 µg",
+        "offers": {
+          "alpha": {
+            "price": 110,
+            "stock": 0
+          },
+          "beta": {
+            "price": 135.6,
+            "stock": 0
+          }
+        }
+      },
+      {
+        "sku": "BIO-1130-2",
+        "size": "100 µg",
+        "offers": {
+          "alpha": {
+            "price": 145,
+            "stock": 11
+          },
+          "beta": {
+            "price": 176.2,
+            "stock": 8
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "recombinant-bdnf",
+    "name": "Recombinant BDNF",
+    "category": "Proteins",
+    "attribute": "Rat",
+    "supplier": "HelixLab Research",
+    "description": "Illustrative Recombinant BDNF for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1131-1",
+        "size": "50 µg",
+        "offers": {
+          "alpha": {
+            "price": 127,
+            "stock": 7
+          },
+          "beta": {
+            "price": 155.32,
+            "stock": 4
+          }
+        }
+      },
+      {
+        "sku": "BIO-1131-2",
+        "size": "100 µg",
+        "offers": {
+          "alpha": {
+            "price": 162,
+            "stock": 14
+          },
+          "beta": {
+            "price": 195.92,
+            "stock": 11
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "recombinant-ngf",
+    "name": "Recombinant NGF",
+    "category": "Proteins",
+    "attribute": "Human",
+    "supplier": "CellAxis Scientific",
+    "description": "Illustrative Recombinant NGF for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1132-1",
+        "size": "50 µg",
+        "offers": {
+          "beta": {
+            "price": 175.04,
+            "stock": 0
+          }
+        }
+      },
+      {
+        "sku": "BIO-1132-2",
+        "size": "100 µg",
+        "offers": {
+          "beta": {
+            "price": 215.64,
+            "stock": 0
+          }
+        }
+      },
+      {
+        "sku": "BIO-1132-3",
+        "size": "250 µg",
+        "offers": {
+          "beta": {
+            "price": 256.24,
+            "stock": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "recombinant-hgf",
+    "name": "Recombinant HGF",
+    "category": "Proteins",
+    "attribute": "Human",
+    "supplier": "Meridian Life Sciences",
+    "description": "Illustrative Recombinant HGF for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1133-1",
+        "size": "50 µg",
+        "offers": {
+          "alpha": {
+            "price": 161,
+            "stock": 13
+          },
+          "beta": {
+            "price": 194.76,
+            "stock": 10
+          }
+        }
+      },
+      {
+        "sku": "BIO-1133-2",
+        "size": "100 µg",
+        "offers": {
+          "alpha": {
+            "price": 196,
+            "stock": 20
+          },
+          "beta": {
+            "price": 235.36,
+            "stock": 17
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "recombinant-il-21",
+    "name": "Recombinant IL-21",
+    "category": "Proteins",
+    "attribute": "Mouse",
+    "supplier": "Atlas Cell Science",
+    "description": "Illustrative Recombinant IL-21 for research use. Synthetic catalogue data, not a real product specification.",
+    "variants": [
+      {
+        "sku": "BIO-1134-1",
+        "size": "50 µg",
+        "offers": {
+          "alpha": {
+            "price": 178,
+            "stock": 16
+          }
+        }
+      },
+      {
+        "sku": "BIO-1134-2",
+        "size": "100 µg",
+        "offers": {
+          "alpha": {
+            "price": 213,
+            "stock": 0
+          }
+        }
+      }
+    ]
   }
 ]
