@@ -201,13 +201,13 @@ async function CatalogueResults({ site, searchParams }: { site: Site; searchPara
                   <label className="text-xs font-medium text-slate-600">
                     Minimum {currencySymbol(site)}
                     <input type="number" name="minPrice" min="0" step="0.01"
-                      defaultValue={extras.minPrice ?? ''} placeholder="0"
+                      defaultValue={extras.minPrice ?? ''} placeholder={String(result.priceRange?.min ?? 0)}
                       className="mt-1 w-full rounded-lg border border-slate-300 p-2 text-sm" />
                   </label>
                   <label className="text-xs font-medium text-slate-600">
                     Maximum {currencySymbol(site)}
                     <input type="number" name="maxPrice" min="0" step="0.01"
-                      defaultValue={extras.maxPrice ?? ''} placeholder="Any"
+                      defaultValue={extras.maxPrice ?? ''} placeholder={result.priceRange?.max == null ? "Any" : String(result.priceRange.max)}
                       className="mt-1 w-full rounded-lg border border-slate-300 p-2 text-sm" />
                   </label>
                 </div>
