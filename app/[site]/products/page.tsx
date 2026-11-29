@@ -7,7 +7,7 @@ import { notFound } from 'next/navigation';
 import { isSite, money, currencySymbol, parseSearchExtras, startingPrice } from '../../../lib/catalog';
 import { getCategoryContent } from '../../../lib/content-api';
 import { listProducts } from '../../../lib/product-api';
-import { productImages } from '../../../lib/product-options';
+import { productImages, variantBySku } from '../../../lib/product-options';
 
 type Query = Record<string, string | string[] | undefined>;
 
@@ -107,11 +107,6 @@ export default async function Listing({
 }
 
 async function CatalogueResults({ site, searchParams }: { site: Site; searchParams: Promise<Query> }) {
-  // Demo-only: intentionally make the PLP skeleton visible during transitions.
-  // Remove this fixed delay before real production use; do not add artificial
-  // latency to product APIs or other storefront pages.
-  await new Promise<void>((resolve) => setTimeout(resolve, 1100));
-
   const query = await searchParams;
   const filters = new URLSearchParams();
   for (const [key, value] of Object.entries(query)) {
@@ -273,7 +268,8 @@ async function CatalogueResults({ site, searchParams }: { site: Site; searchPara
               {result.items.map((product) => {
                 const price = startingPrice(site, product);
                 const inStock = product.variants.some((variant) => variant.offers[site]!.stock > 0);
-                const href = base + '/' + product.id;
+                const matchedVariant = variantBySku(product.variants, site, q);
+                const href = base + '/' + product.id + (matchedVariant ? '?sku=' + encodeURIComponent(matchedVariant.sku) : '');
                 return (
                   <article key={product.id}
                     className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md">
@@ -297,7 +293,7 @@ async function CatalogueResults({ site, searchParams }: { site: Site; searchPara
                         {product.attribute} · {product.variants.length} variants
                       </p>
                       <p className="mt-2 font-mono text-xs text-slate-500">
-                        Ref: {product.variants[0]?.sku}
+                        Ref: {matchedVariant?.sku ?? product.variants[0]?.sku}
                       </p>
                       <div className="mt-auto pt-5">
                         <p className={'mb-2 text-xs font-bold ' + (inStock ? 'text-emerald-700' : 'text-amber-700')}>
