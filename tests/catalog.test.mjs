@@ -81,3 +81,14 @@ test('expanded catalogue supports multiple pages and unique product and variant 
     assert.ok(search(site, '', '', '', 1).pages >= 5);
   }
 });
+
+test('price range reflects all matching products, not just the current page', () => {
+  for (const site of ['alpha', 'beta']) {
+    const products = catalogue(site).filter(p => p.category === 'Antibodies');
+    const prices = products.map(p => Math.min(...p.variants.map(v => v.offers[site].price)));
+    const expected = { min: Math.min(...prices), max: Math.max(...prices) };
+    assert.deepEqual(search(site, '', 'Antibodies', '', 1).priceRange, expected);
+    assert.deepEqual(search(site, '', 'Antibodies', '', 2).priceRange, expected);
+    assert.deepEqual(search(site, 'not-a-product', '', '', 1).priceRange, { min: null, max: null });
+  }
+});
