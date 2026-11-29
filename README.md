@@ -36,7 +36,7 @@ Open http://localhost:3000/alpha. Run `npm test`, `npm run typecheck` and `npm r
 
 Server Components use shared data adapters rather than HTTP requests to their own Route Handlers. The mock search returns IDs and facets; the product adapter hydrates results from the catalogue. The mocks are not drop-in implementations of real service APIs.
 
-The small in-memory dataset contains 13 logical products and 30 variants; it is not a scalability benchmark. Site paths stand in for domain mapping. Basket selections use browser localStorage, while server-side preview and checkout validate SKU, stock and price. Tax and shipping are illustrative. Product pages have individual metadata but the demo deliberately uses noindex. Loading skeletons remain available without artificial latency.
+The small in-memory dataset contains 48 logical products and 109 variants; it is not a scalability benchmark. Site paths stand in for domain mapping. Basket selections use browser localStorage, while server-side preview and checkout validate SKU, stock and price. Tax and shipping are illustrative. Product pages have individual metadata but the demo deliberately uses noindex. Loading skeletons remain available without artificial latency.
 
 ## Proposed production architecture
 
