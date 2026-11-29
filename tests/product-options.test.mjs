@@ -5,6 +5,7 @@ import { catalogue, getProduct } from '../lib/catalog.ts';
 import {
   findMatchingVariant,
   initialVariant,
+  variantBySku,
   optionGroups,
   productImages,
   variantOptions,
@@ -73,4 +74,14 @@ test('cart validates the chosen multi-option SKU against stock and price', () =>
     site: 'alpha',
     items: [{ product_id: demonstration.id, variant_sku: 'BIO-1020-F100', quantity: 1 }],
   }), (error) => error instanceof MockCommerceError && error.status === 409);
+});
+
+ test('exact catalogue number selects the matching variant even when out of stock', () => {
+  const product = getProduct('alpha', 'anti-cd19-demo-antibody');
+  const selected = initialVariant(product.variants, 'alpha', ' bio-1020-f100 ');
+  assert.equal(selected.sku, 'BIO-1020-F100');
+  assert.equal(selected.offers.alpha.stock, 0);
+  assert.equal(variantBySku(product.variants, 'alpha', 'unknown'), undefined);
+  assert.equal(variantBySku(product.variants, 'beta', selected.sku), undefined);
+  assert.equal(initialVariant(product.variants, 'alpha', 'unknown').sku, initialVariant(product.variants, 'alpha').sku);
 });
