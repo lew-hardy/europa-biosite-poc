@@ -124,6 +124,11 @@ export function search(
       return exact(b) - exact(a) || a.name.localeCompare(b.name);
     });
 
+  const priceRange = filtered.reduce<{ min: number | null; max: number | null }>((range, product) => {
+    const price = startingPrice(site, product);
+    return { min: range.min === null ? price : Math.min(range.min, price), max: range.max === null ? price : Math.max(range.max, price) };
+  }, { min: null, max: null });
+
   const pageSize = 8;
   const total = filtered.length;
   const pages = Math.max(1, Math.ceil(total / pageSize));
@@ -134,6 +139,7 @@ export function search(
     pages,
     page: current,
     pageSize,
+    priceRange,
     categories: facet(matching.filter((product) =>
       (!attribute || product.attribute === attribute) && (!supplier || product.supplier === supplier)), 'category'),
     attributes: facet(matching.filter((product) =>
