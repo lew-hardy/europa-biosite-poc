@@ -21,12 +21,14 @@ function FilterChoices({
   current,
   choices,
   allLabel,
+  filterHref,
 }: {
   name: 'category' | 'attribute' | 'supplier';
   title: string;
   current: string;
   choices: [string, number][];
   allLabel: string;
+  filterHref: (name: string, value: string) => string;
 }) {
   const options = current && !choices.some(([label]) => label === current)
     ? [...choices, [current, 0] as [string, number]]
@@ -37,18 +39,18 @@ function FilterChoices({
       <legend className="sr-only">{title}</legend>
       <h3 className="mb-3 font-bold text-slate-900">{title}</h3>
       <div className="space-y-3">
-        <label className="flex cursor-pointer items-center gap-3 text-sm">
-          <input type="radio" name={name} value="" defaultChecked={!current}
-            className="accent-teal-700" />
+        <Link href={filterHref(name, '')} aria-current={!current ? 'true' : undefined}
+          className="flex cursor-pointer items-center gap-3 text-sm">
+          <span aria-hidden="true" className={'h-4 w-4 shrink-0 rounded-full border ' + (!current ? 'border-[5px] border-teal-700' : 'border-slate-400')} />
           <span>All {allLabel}</span>
-        </label>
+        </Link>
         {options.map(([label, count]) => (
-          <label key={label} className="flex cursor-pointer items-center gap-3 text-sm">
-            <input type="radio" name={name} value={label} defaultChecked={current === label}
-              className="accent-teal-700" />
+          <Link key={label} href={filterHref(name, label)} aria-current={current === label ? 'true' : undefined}
+            className="flex cursor-pointer items-center gap-3 text-sm">
+            <span aria-hidden="true" className={'h-4 w-4 shrink-0 rounded-full border ' + (current === label ? 'border-[5px] border-teal-700' : 'border-slate-400')} />
             <span className="min-w-0 flex-1 text-slate-700">{label}</span>
             <span className="tabular-nums text-slate-400">{count}</span>
-          </label>
+          </Link>
         ))}
       </div>
     </fieldset>
@@ -128,6 +130,12 @@ async function CatalogueResults({ site, searchParams }: { site: Site; searchPara
     category ? getCategoryContent(site, category) : Promise.resolve(undefined),
   ]);
 
+  const filterHref = (name: string, value: string) => {
+    const params = new URLSearchParams(filters);
+    params.delete('page');
+    if (value) params.set(name, value); else params.delete(name);
+    return base + '?' + params.toString();
+  };
   const pageHref = (nextPage: number) => {
     const params = new URLSearchParams(filters);
     params.set('page', String(nextPage));
@@ -166,20 +174,25 @@ async function CatalogueResults({ site, searchParams }: { site: Site; searchPara
             <form action={base} className="px-5 pb-5">
               <input type="hidden" name="sort" value={sort} />
               <input type="hidden" name="q" value={q} />
+              <input type="hidden" name="category" value={category} />
+              <input type="hidden" name="supplier" value={supplier} />
+              <input type="hidden" name="attribute" value={attribute} />
               <FilterChoices name="category" title="Category" current={category}
-                choices={result.categories} allLabel="categories" />
+                choices={result.categories} allLabel="categories" filterHref={filterHref} />
               <FilterChoices name="supplier" title="Supplier" current={supplier}
-                choices={result.suppliers} allLabel="suppliers" />
+                choices={result.suppliers} allLabel="suppliers" filterHref={filterHref} />
               <FilterChoices name="attribute" title="Technical attribute" current={attribute}
-                choices={result.attributes} allLabel="attributes" />
+                choices={result.attributes} allLabel="attributes" filterHref={filterHref} />
 
               <fieldset className="border-t border-slate-200 py-5">
                 <legend className="mb-3 font-bold text-slate-900">Availability</legend>
-                <label className="flex cursor-pointer items-center gap-3 text-sm text-slate-700">
-                  <input type="checkbox" name="stock" value="in"
-                    defaultChecked={extras.inStockOnly} className="h-4 w-4 accent-teal-700" />
+                <input type="hidden" name="stock" value={extras.inStockOnly ? 'in' : ''} />
+                <Link href={filterHref('stock', extras.inStockOnly ? '' : 'in')}
+                  aria-current={extras.inStockOnly ? 'true' : undefined}
+                  className="flex cursor-pointer items-center gap-3 text-sm text-slate-700">
+                  <span aria-hidden="true" className={'flex h-4 w-4 items-center justify-center rounded border ' + (extras.inStockOnly ? 'border-teal-700 bg-teal-700 text-white' : 'border-slate-400')}>{extras.inStockOnly ? '✓' : ''}</span>
                   In-stock products only
-                </label>
+                </Link>
               </fieldset>
 
               <fieldset className="border-t border-slate-200 py-5">
@@ -201,7 +214,7 @@ async function CatalogueResults({ site, searchParams }: { site: Site; searchPara
               </fieldset>
               <button type="submit"
                 className="w-full rounded-lg bg-teal-700 px-4 py-3 text-sm font-bold text-white hover:bg-teal-800">
-                Apply filters
+                Apply price range
               </button>
               <Link href={base} className="mt-4 block text-center text-sm font-semibold text-teal-800 underline">
                 Clear all filters
